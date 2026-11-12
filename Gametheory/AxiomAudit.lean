@@ -9,9 +9,8 @@ import Gametheory.Simplex
 /-!
 # Axiom audit
 
-Building this module prints the axioms used by the principal paper endpoints.
-It belongs to the default umbrella import, so `lake build` checks the complete
-artifact and reruns this audit.
+Elaborating this module prints the axioms used by the main theorems.
+The default `lake build` includes this module through `GameTheory.lean`.
 -/
 
 #print axioms IndexedLOrder.internal_door_two_rooms

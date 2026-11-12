@@ -7,6 +7,7 @@ package «Gametheory» {
 
 @[default_target]
 lean_lib «Gametheory» {
+  allowNonModules := true
   roots := #[`GameTheory]
   globs := #[.one `GameTheory, .submodules `Gametheory]
 }
@@ -16,4 +17,4 @@ lean_lib «Gametheory» {
 
 --require LeanCodePrompts from git "https://github.com/siddhartha-gadgil/LeanAide"@"main"
 
-require "leanprover-community" / "mathlib" @ git "v4.33.0"
+require "leanprover-community" / "mathlib" @ git "v4.35.0"

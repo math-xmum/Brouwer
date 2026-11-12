@@ -229,12 +229,12 @@ lemma room_is_not_door (h1 : IST.isRoom σ C) : ∀ τ D,  ¬ (isDoorof σ C τ 
   | idoor h0 hd  x h2 h3 h4 =>
     unfold isDoor at hd
     obtain ⟨_,hd⟩ := hd
-    have cond : #σ = #σ +1 := by rw [h1.2] at hd; assumption
+    have cond : #σ = #σ +1 := by rwa [h1.2] at hd
     simp at cond
   | odoor h0 hd j h2 h3 h4 =>
     unfold isDoor at hd
     obtain ⟨_,hd⟩ := hd
-    have cond : #σ = #σ +1 := by rw [h1.2] at hd; assumption
+    have cond : #σ = #σ +1 := by rwa [h1.2] at hd
     simp at cond
 
 variable (τ D) in

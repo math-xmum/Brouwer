@@ -1,6 +1,8 @@
 import Gametheory.Brouwer_product
 import Gametheory.Simplex
 
+open Gametheory (finiteSimplex)
+
 open Classical
 open BigOperators
 open Function
@@ -54,7 +56,7 @@ instance {G : FinGame} {i : G.I}: Fintype (G.SS i) := G.FinSS i
 --instance mixed_SS_i_Inhabited {G: FinGame} {i : G.I}: Inhabited (S (G.SS i)) := inferInstance
 
 variable (G) in
-abbrev mixedS  := (i : G.I) → stdSimplex ℝ (G.SS i)
+abbrev mixedS  := (i : G.I) → finiteSimplex ℝ (G.SS i)
 
 def mixed_g (i : G.I) (m : Π i, S (G.SS i) ) : ℝ := ∑ s : (Π j, G.SS j) , (∏ j,  m j (s j)) * (G.g i s)
 
@@ -170,10 +172,10 @@ variable {G : FinGame}
 
 variable {n : ℕ} (eI : G.I ≃ Fin n)
 
-def  reindex : G.mixedS → ((k : Fin n) → stdSimplex ℝ (G.SS (eI.symm k))) :=
+def  reindex : G.mixedS → ((k : Fin n) → finiteSimplex ℝ (G.SS (eI.symm k))) :=
     fun x k => x (eI.symm k)
 
-def reindex_inv : ((k : Fin n) → stdSimplex ℝ (G.SS (eI.symm k))) → G.mixedS :=
+def reindex_inv : ((k : Fin n) → finiteSimplex ℝ (G.SS (eI.symm k))) → G.mixedS :=
     fun z i => (eI.symm_apply_apply i) ▸ z (eI i)
 
 lemma reindex_right_inv :
@@ -194,9 +196,9 @@ lemma reindex_right_inv :
 
 
 lemma reindex_left_inv {n : ℕ} (eI : G.I ≃ Fin n) :
-  let reindex : G.mixedS → ((k : Fin n) → stdSimplex ℝ (G.SS (eI.symm k))) :=
+  let reindex : G.mixedS → ((k : Fin n) → finiteSimplex ℝ (G.SS (eI.symm k))) :=
     fun w k => w (eI.symm k)
-  let reindex_inv : ((k : Fin n) → stdSimplex ℝ (G.SS (eI.symm k))) → G.mixedS :=
+  let reindex_inv : ((k : Fin n) → finiteSimplex ℝ (G.SS (eI.symm k))) → G.mixedS :=
     fun z i => (eI.symm_apply_apply i) ▸ z (eI i)
   ∀ x, reindex_inv (reindex x) = x := by
     intro reindex reindex_inv x; funext i
@@ -209,9 +211,9 @@ lemma reindex_left_inv {n : ℕ} (eI : G.I ≃ Fin n) :
 
 /-- Lifts an equivalence `e : n ≃ m` to a function between simplices. -/
 def map_simplex {n m : Type*} [Fintype n] [Fintype m] (e : n ≃ m) :
-    stdSimplex ℝ n → stdSimplex ℝ m :=
+    finiteSimplex ℝ n → finiteSimplex ℝ m :=
   fun x => ⟨fun i => x.1 (e.symm i), by
-    simp [stdSimplex]
+    simp [finiteSimplex]
     constructor
     · intro i; exact x.2.1 (e.symm i)
     · have h_sum : ∑ i : m, x.1 (e.symm i) = ∑ j : n, x.1 j := by
@@ -221,12 +223,12 @@ def map_simplex {n m : Type*} [Fintype n] [Fintype m] (e : n ≃ m) :
       rw [h_sum, x.2.2]⟩
 
 @[simp]
-lemma map_simplex_apply {n m : Type*} [Fintype n] [Fintype m] (e : n ≃ m) (x : stdSimplex ℝ n) (i : m) :
+lemma map_simplex_apply {n m : Type*} [Fintype n] [Fintype m] (e : n ≃ m) (x : finiteSimplex ℝ n) (i : m) :
     (map_simplex e x).1 i = x.1 (e.symm i) := rfl
 
 /-- The simplex map induced by an equivalence is itself an equivalence. -/
 def map_simplex_equiv {n m : Type*} [Fintype n] [Fintype m] (e : n ≃ m) :
-    (stdSimplex ℝ n) ≃ (stdSimplex ℝ m) where
+    (finiteSimplex ℝ n) ≃ (finiteSimplex ℝ m) where
   toFun := map_simplex e
   invFun := map_simplex e.symm
   left_inv x := by
@@ -240,7 +242,7 @@ def map_simplex_equiv {n m : Type*} [Fintype n] [Fintype m] (e : n ≃ m) :
 
 /-- Lifts component-wise equivalences to an equivalence on the space of mixed strategies. -/
 def map_mixedS_equiv {G : FinGame} (e : (i : G.I) → G.SS i ≃ Fin (Fintype.card (G.SS i))) :
-    FinGame.mixedS G ≃ ((i : G.I) → stdSimplex ℝ (Fin (Fintype.card (G.SS i)))) where
+    FinGame.mixedS G ≃ ((i : G.I) → finiteSimplex ℝ (Fin (Fintype.card (G.SS i)))) where
   toFun x i := map_simplex (e i) (x i)
   invFun x i := map_simplex (e i).symm (x i)
   left_inv x := by
@@ -272,9 +274,9 @@ theorem Brouwer.mixedGame (f : G.mixedS → G.mixedS) (hf : Continuous f) : ∃ 
     exact Fintype.card_pos_iff.mpr inferInstance
   let card' : Fin n → ℕ+ := fun k => ⟨Fintype.card (G.SS (eI.symm k)), card_pos (eI.symm k)⟩
 
-  let reindex : G.mixedS → ((k : Fin n) → stdSimplex ℝ (G.SS (eI.symm k))) :=
+  let reindex : G.mixedS → ((k : Fin n) → finiteSimplex ℝ (G.SS (eI.symm k))) :=
     fun x k => x (eI.symm k)
-  let reindex_inv : ((k : Fin n) → stdSimplex ℝ (G.SS (eI.symm k))) → G.mixedS :=
+  let reindex_inv : ((k : Fin n) → finiteSimplex ℝ (G.SS (eI.symm k))) → G.mixedS :=
     fun y i => (eI.symm_apply_apply i) ▸ y (eI i)
   have reindex_left : ∀ x, reindex_inv (reindex x) = x := reindex_left_inv eI
   have reindex_right : ∀ y, reindex (reindex_inv y) = y := reindex_right_inv eI
@@ -282,9 +284,9 @@ theorem Brouwer.mixedGame (f : G.mixedS → G.mixedS) (hf : Continuous f) : ∃ 
 
   let eS : (k : Fin n) → G.SS (eI.symm k) ≃ Fin (card' k) := fun k => Fintype.equivFin _
 
-  let map_idx : ((k : Fin n) → stdSimplex ℝ (G.SS (eI.symm k))) → ((k : Fin n) → stdSimplex ℝ (Fin (card' k))) :=
+  let map_idx : ((k : Fin n) → finiteSimplex ℝ (G.SS (eI.symm k))) → ((k : Fin n) → finiteSimplex ℝ (Fin (card' k))) :=
     fun y k => map_simplex (eS k) (y k)
-  let map_idx_inv : ((k : Fin n) → stdSimplex ℝ (Fin (card' k))) → ((k : Fin n) → stdSimplex ℝ (G.SS (eI.symm k))) :=
+  let map_idx_inv : ((k : Fin n) → finiteSimplex ℝ (Fin (card' k))) → ((k : Fin n) → finiteSimplex ℝ (G.SS (eI.symm k))) :=
     fun z k => map_simplex (eS k).symm (z k)
   have map_idx_left : ∀ y, map_idx_inv (map_idx y) = y := by
     intro y; funext k; ext j
@@ -410,8 +412,8 @@ noncomputable def nash_map (σ: G.mixedS) : G.mixedS :=
 lemma cg : Continuous fun a => g_function (G:=G) i a s := by
   unfold g_function
   apply Continuous.add
-  · let f : G.mixedS → stdSimplex ℝ (G.SS i) := fun σ => σ i
-    let g : stdSimplex ℝ (G.SS i) → ℝ := fun a => a s
+  · let f : G.mixedS → finiteSimplex ℝ (G.SS i) := fun σ => σ i
+    let g : finiteSimplex ℝ (G.SS i) → ℝ := fun a => a s
     have hfg: g ∘ f = fun σ => σ i s := by
       ext σ; rfl
     rw [<-hfg]

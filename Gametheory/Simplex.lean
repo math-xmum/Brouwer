@@ -1,5 +1,26 @@
 import Mathlib
 
+namespace Gametheory
+
+/-- Finite simplex weights as a subset of the space of coordinate functions. -/
+def finiteSimplex (R X : Type*) [Semiring R] [PartialOrder R] [Fintype X] :
+    Set (X → R) :=
+  {w | (∀ i, 0 ≤ w i) ∧ ∑ i, w i = 1}
+
+instance finiteSimplex.compactSpace (X : Type*) [Fintype X] :
+    CompactSpace (finiteSimplex ℝ X) := by
+  apply isCompact_iff_compactSpace.mp
+  have hweights : Continuous (fun w : Convexity.StdSimplex ℝ X => (w.weights : X → ℝ)) :=
+    continuous_pi fun i => Convexity.StdSimplex.continuous_weights_apply ℝ i
+  convert isCompact_range hweights using 1
+  rw [Convexity.StdSimplex.range_toFun_comp_weights]
+  ext w
+  simp only [finiteSimplex, Set.mem_inter_iff, Set.mem_iInter, Set.mem_ofPred_eq]
+
+end Gametheory
+
+open Gametheory (finiteSimplex)
+
 --open Classical
 
 /-
@@ -11,18 +32,18 @@ variable (α : Type*) [Fintype α] [DecidableEq α]
 namespace stdSimplex
 variable (k : Type*) [CommRing k] [LinearOrder k] [IsStrictOrderedRing k] (α : Type*) [Fintype α]
 
-instance funlike [DecidableEq α] : FunLike (stdSimplex k α) α k where
+instance funlike [DecidableEq α] : FunLike (finiteSimplex k α) α k where
   coe := Subtype.val
   coe_injective := Subtype.val_injective
 
 omit [IsStrictOrderedRing k] in
-lemma funlike_eval1 (f : stdSimplex k α)  : f = f.val := rfl
+lemma funlike_eval1 (f : finiteSimplex k α)  : f = f.val := rfl
 
 omit [IsStrictOrderedRing k] in
-lemma funlike_eval2 [DecidableEq α] (f : stdSimplex k α) (x : α) : f.val x = f x := rfl
+lemma funlike_eval2 [DecidableEq α] (f : finiteSimplex k α) (x : α) : f.val x = f x := rfl
 
 variable {k α} in
-abbrev pure [DecidableEq α] (i : α) : stdSimplex k α  := ⟨fun j => if i=j then 1 else 0,
+abbrev pure [DecidableEq α] (i : α) : finiteSimplex k α  := ⟨fun j => if i=j then 1 else 0,
  by {
   constructor
   . {
@@ -47,14 +68,20 @@ lemma pure_eval_neq [DecidableEq α] {i j: α} (h : ¬ i=j):  pure i j = (0:k) :
   simp [h]
 
 
-noncomputable instance SInhabited_of_Inhabited [DecidableEq α] [Inhabited α]: Inhabited (stdSimplex k α) where
+noncomputable instance SInhabited_of_Inhabited [DecidableEq α] [Inhabited α]: Inhabited (finiteSimplex k α) where
   default := pure (default : α)
 
+set_option linter.deprecated false in
+/-- Preserve typeclass inference for callers using Mathlib's former set name. -/
+noncomputable instance instInhabited [DecidableEq α] [Inhabited α] :
+    Inhabited (stdSimplex k α) :=
+  SInhabited_of_Inhabited k α
 
-noncomputable instance SNonempty_of_Inhabited {α : Type*} [DecidableEq α] [Fintype α] [Inhabited α]: Nonempty (stdSimplex k α) := Nonempty.intro (default : stdSimplex k α)
+
+noncomputable instance SNonempty_of_Inhabited {α : Type*} [DecidableEq α] [Fintype α] [Inhabited α]: Nonempty (finiteSimplex k α) := Nonempty.intro (default : finiteSimplex k α)
 
 variable {k α} in
-lemma wsum_magic_ineq [DecidableEq α] [PosMulMono k] {σ : stdSimplex k α} {f : α → k} {c : k} :
+lemma wsum_magic_ineq [DecidableEq α] [PosMulMono k] {σ : finiteSimplex k α} {f : α → k} {c : k} :
   ∑ i : α, (σ i) *  f i = c → ∃ i, 0 < σ i ∧ f i ≤ c := by
     intro H1
     by_contra H2
@@ -91,7 +118,7 @@ lemma wsum_magic_ineq [DecidableEq α] [PosMulMono k] {σ : stdSimplex k α} {f 
 end stdSimplex
 
 
-abbrev S:= stdSimplex ℝ α
+abbrev S:= finiteSimplex ℝ α
 
 namespace S
 

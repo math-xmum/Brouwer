@@ -106,7 +106,7 @@ theorem maximal_component_path_no_escape_of_degree_le_two
     let p' : G.Walk u y := p.concat hxy
     have hp' : p'.IsPath := by
       change (p.concat hxy).IsPath
-      exact (SimpleGraph.Walk.concat_isPath_iff hxy).2 ⟨hp, hyNot⟩
+      exact (SimpleGraph.Walk.isPath_concat hxy).2 ⟨hp, hyNot⟩
     have hp'_sub : {z : α | z ∈ p'.support} ⊆ component.supp := by
       intro z hz
       simp [p'] at hz
