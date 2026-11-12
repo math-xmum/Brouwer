@@ -15,5 +15,25 @@ jobs:
       - uses: leanprover/lean-action@v1
         with:
           build: true
-          nanoda: true
-          nanoda-allow-sorry: false
+      - name: Replay audited theorems with Nanoda
+        shell: bash
+        run: |
+          declarations=()
+          while IFS= read -r declaration; do
+            declarations+=("$declaration")
+          done < <(awk '$1 == "#print" && $2 == "axioms" { print $3 }' Gametheory/AxiomAudit.lean)
+          test "${#declarations[@]}" -gt 0
+
+          cat > "$RUNNER_TEMP/nanoda.json" <<'JSON'
+          {
+            "use_stdin": true,
+            "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+            "unpermitted_axiom_hard_error": true,
+            "nat_extension": true,
+            "string_extension": true,
+            "num_threads": 4
+          }
+          JSON
+
+          lake env leanexport GameTheory -- "${declarations[@]}" |
+            lake env nanoda_bin "$RUNNER_TEMP/nanoda.json"

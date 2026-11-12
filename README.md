@@ -53,8 +53,10 @@ replacement steps, and coordinate models.
 
 Run `lake env lean Gametheory/AxiomAudit.lean` to print the axioms used by the
 16 audited declarations. They depend only on `propext`, `Classical.choice`,
-and `Quot.sound`. The [build and theorem guide](ARTIFACT.md) lists the checked
-declarations and their source locations.
+and `Quot.sound`. GitHub Actions also replays these declarations and their
+dependencies with the Nanoda checker bundled with Lean. The
+[build and theorem guide](ARTIFACT.md) lists the audited declarations and
+their source locations.
 
 ## References
 
