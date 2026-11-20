@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this formalization in your research, please cite the accompanying paper."
+title: "Game Theory Formalization in Lean"
+type: software
+authors:
+  - name: "Math_XMUM contributors"
+url: "https://github.com/math-xmum/Brouwer"
+license: MIT
+preferred-citation:
+  type: generic
+  status: preprint
+  title: "Formalizing Scarf, Brouwer, and Nash in Lean"
+  authors:
+    - family-names: Lyu
+      given-names: Yuwei
+    - family-names: Li
+      given-names: Kai
+  year: 2026
+  doi: "10.48550/arXiv.2607.05987"
+  url: "https://arxiv.org/abs/2607.05987"

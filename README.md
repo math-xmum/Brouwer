@@ -5,6 +5,9 @@ nonempty pure strategy sets has a mixed Nash equilibrium. The proof goes from
 Scarf's colorful-room theorem to Brouwer's fixed-point theorem on a simplex,
 then to the product of simplices that represents mixed strategy profiles.
 
+Yuwei Lyu and Kai Li describe the formalization in the accompanying paper,
+[*Formalizing Scarf, Brouwer, and Nash in Lean*](https://arxiv.org/abs/2607.05987).
+
 ## Build
 
 Install Lean through `elan` and run these commands from the repository root.
