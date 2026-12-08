@@ -147,6 +147,24 @@ There are 13 rooms. A computer search over all pairs $(\sigma,C)$ finds them, an
 
 {span .classic-runin}`Rooms of size one.` The room $(\{x\},\{i\})$ exists exactly when $x$ is the greatest element for $<_i$. That gives the three corners. The next section shows why.
 
+{span .classic-runin}`The doors of one room.` The room $(\{110,200\},\{1,2\})$ has three doors. Removing $110$ gives $(\{200\},\{1,2\})$, removing $200$ gives $(\{110\},\{1,2\})$, and adding the index $3$ gives $(\{110,200\},\{1,2,3\})$. Each of the three is also a door of one other room.
+
+:::{figure} assets/one-room.svg
+:alt: The room with goods 110 and 200 and indices 1 and 2 in the middle, with three lines leaving it. Removing 200 leads through the door ({110}, {1, 2}) to the room ({020, 110}, {1, 2}). Removing 110 leads through the door ({200}, {1, 2}) to the room ({200}, {1}). Adding the index 3 leads through the door ({110, 200}, {1, 2, 3}) to the room ({011, 110, 200}, {1, 2, 3}).
+:class: bw-wide
+
+{span .classic-runin}`Figure 3.` The room $(\{110,200\},\{1,2\})$, its three doors, and the room on the far side of each. A box shows a room $(\sigma,C)$ with $\sigma$ above $C$.
+:::
+
+Doing the same for all 13 rooms gives 21 doors: the three outside doors $(\varnothing,\{i\})$ and 18 internal ones.
+
+:::{figure} assets/building.svg
+:alt: A diagram of 13 boxes, one for each room of the table, joined by 18 lines, one for each internal door. Every box has exactly three lines. The three rooms of size one sit at the corners, and from each of them one line leads out of the diagram to an outside door.
+:class: bw-wide
+
+{span .classic-runin}`Figure 4.` The building of the six-point example. Each line is a door, drawn between the rooms it belongs to. Every room has three doors, every internal door joins two rooms, and each outside door opens into one room. The next two sections prove that every building has this shape.
+:::
+
 ## Outside doors
 
 `````{tab-set}
@@ -218,6 +236,13 @@ $$
 :::
 
 {span .classic-runin}`In the example.` Take the door $(\{110\},\{2,3\})$. Both $\min_2$ and $\min_3$ equal $110$, so $\{a,b\}=\{2,3\}$. The set $M_2$ is the set of points above $110$ in $<_3$, namely $\{200,011,101,002\}$. Its greatest element for $<_2$ is $011$. The set $M_3$ is the set of points above $110$ in $<_2$, namely $\{020\}$. The two rooms are $(\{011,110\},\{2,3\})$ and $(\{020,110\},\{2,3\})$, both in the table above.
+
+:::{figure} assets/internal-door.svg
+:alt: The six points of the triangle. The point 110 at the middle of the bottom edge is marked tau. A shaded region covers the four points 200, 101, 002 and 011 and is labeled M2, with 011 ringed as m2. A second shaded disc covers the corner 020 alone and is labeled M3, with 020 ringed as m3. Heavy segments join 110 to 011 and 110 to 020.
+:width: 460px
+
+{span .classic-runin}`Figure 5.` The door $(\{110\},\{2,3\})$, with $\tau=\{110\}$. The shaded sets are $M_2$ and $M_3$. The ringed points are $m_2=011$, the greatest element of $M_2$ for $<_2$, and $m_3=020$. The heavy segments are the two rooms $(\tau+m_2,D)$ and $(\tau+m_3,D)$.
+:::
 
 ## Exercises
 

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 590 480" role="img" font-family="'Source Serif 4', Georgia, 'Times New Roman', serif">
+  <title>The door ({110}, {2, 3}) of the six-point example: the sets M2 and M3, their greatest elements, and the two rooms through the door.</title>
+  <polygon points="70.0,398.4 470.0,398.4 270.0,52.0" fill="none" stroke="#8e928c" stroke-width="1.4"/>
+  <g opacity="0.16"><polygon points="270.0,52.0 370.0,225.2 70.0,398.4 170.0,225.2" fill="#1c6156" stroke="#1c6156" stroke-width="54" stroke-linejoin="round"/></g>
+  <g opacity="0.16"><circle cx="470.0" cy="398.4" r="27" fill="#b0782f"/></g>
+  <line x1="270.0" y1="398.4" x2="370.0" y2="225.2" stroke="#1f2826" stroke-width="3.2" stroke-linecap="round"/>
+  <line x1="270.0" y1="398.4" x2="470.0" y2="398.4" stroke="#1f2826" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="270.0" cy="52.0" r="6" fill="#1f2826"/>
+  <text x="270.0" y="34.0" text-anchor="middle" font-size="19" fill="#1f2826">002</text>
+  <circle cx="370.0" cy="225.2" r="11.5" fill="#fff" stroke="#1c6156" stroke-width="2.6"/>
+  <circle cx="370.0" cy="225.2" r="6" fill="#1f2826"/>
+  <text x="386.0" y="231.2" text-anchor="start" font-size="19" fill="#1f2826">011</text>
+  <circle cx="470.0" cy="398.4" r="11.5" fill="#fff" stroke="#b0782f" stroke-width="2.6"/>
+  <circle cx="470.0" cy="398.4" r="6" fill="#1f2826"/>
+  <text x="484.0" y="424.4" text-anchor="middle" font-size="19" fill="#1f2826">020</text>
+  <circle cx="170.0" cy="225.2" r="6" fill="#1f2826"/>
+  <text x="154.0" y="231.2" text-anchor="end" font-size="19" fill="#1f2826">101</text>
+  <circle cx="270.0" cy="398.4" r="6" fill="#1f2826"/>
+  <text x="270.0" y="426.4" text-anchor="middle" font-size="19" fill="#1f2826">110</text>
+  <circle cx="70.0" cy="398.4" r="6" fill="#1f2826"/>
+  <text x="56.0" y="424.4" text-anchor="middle" font-size="19" fill="#1f2826">200</text>
+  <text x="214.0" y="237.2" text-anchor="middle" font-size="21" font-style="italic" fill="#1c6156">M<tspan font-size="14.7" dy="5.2">2</tspan></text>
+  <text x="476.0" y="358.4" text-anchor="middle" font-size="21" font-style="italic" fill="#b0782f">M<tspan font-size="14.7" dy="5.2">3</tspan></text>
+  <text x="432.0" y="231.2" text-anchor="start" font-size="21" font-style="italic" fill="#1c6156">= m<tspan font-size="14.7" dy="5.2">2</tspan></text>
+  <text x="514.0" y="424.4" text-anchor="start" font-size="21" font-style="italic" fill="#b0782f">= m<tspan font-size="14.7" dy="5.2">3</tspan></text>
+  <text x="270.0" y="450.4" text-anchor="middle" font-size="21" font-style="italic" fill="#1f2826">τ</text>
+</svg>
