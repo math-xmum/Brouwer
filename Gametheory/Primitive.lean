@@ -1390,7 +1390,7 @@ lemma initial_edge (c : T → I) (i : I) :
     ScarfPath.isRoomVertex_of_incident_typed_door hDoorVertex.2 hDoorof
   exact ⟨X, hPrim, hSub, Or.inl ⟨hRoomVertex, hDoorVertex, hDoorof⟩⟩
 
-/-- The first graph-walk segment of Scarf's algorithm, from $I - i$ into the building. -/
+/-- A one-edge graph walk from the slack boundary $I - i$ to an incident primitive set. -/
 lemma initial_walk (c : T → I) (i : I) :
     ∃ X : Finset (ExtendedGoods T I),
       ∃ _p : (ScarfPath.graph (IST := IST) c i).Walk
@@ -1407,10 +1407,10 @@ lemma initial_walk (c : T → I) (i : I) :
     SimpleGraph.Walk.nil
 
 /--
-A complete primitive-language Scarf algorithm trace of type $i$.  It starts at
-the boundary face $I - i$, follows $G_i$, and terminates at a fully colored
-primitive set.  The local lemmas above build such walks from initial and split
-replacement segments.
+A classical terminal walk certificate of type $i$, from the slack boundary
+$I - i$ to a fully colored primitive set.  Its walk is an ordinary walk in
+$G_i$ and may backtrack.  The structure does not store a sequence of
+`SplitStep` certificates or an executable pivot rule.
 -/
 structure Trace (c : T → I) (i : I) where
   terminal : Finset (ExtendedGoods T I)
@@ -1429,7 +1429,7 @@ lemma Trace.terminal_colorful_room
     trace.terminal_fullyColored.2
 
 omit [Inhabited T] in
-/-- A reachable fully colored primitive set gives a complete Scarf trace. -/
+/-- A reachable fully colored primitive set gives a terminal walk certificate. -/
 lemma Trace.nonempty_of_reachable
     {c : T → I} {i : I} {X : Finset (ExtendedGoods T I)}
     (hX : IsFullyColored (IST := IST) c X)
@@ -1460,7 +1460,7 @@ lemma Trace.nonempty_of_component
 
 omit [Inhabited T] in
 /--
-Existence of a complete Scarf trace is equivalent to finding a fully colored
+Existence of a terminal walk certificate is equivalent to finding a fully colored
 primitive set in the connected component of the outside door.  This isolates
 the remaining graph-theoretic endpoint argument from the primitive-set
 translation.
