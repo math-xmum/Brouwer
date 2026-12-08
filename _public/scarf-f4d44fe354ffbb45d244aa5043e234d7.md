@@ -165,14 +165,18 @@ The walk never revisits a room or a door, because each has at most two unlocked 
 
 {span .classic-runin}`The six-point example.` Take the grid and orders of [Chapter 1](./rooms-and-doors.md#six-points) and color each point $x$ by the least $i$ with $x_i/2\le f(x/2)_i$, for the linear map $f$ of [Chapter 3](./brouwer.md#the-coloring). The colors are $c(002)=c(011)=c(020)=1$, $c(101)=c(200)=2$ and $c(110)=3$. The walk of type 1 is short.
 
+:::{div}
+:class: bw-compact-table
+
 | Step | Cell $(\sigma,C)$ | Kind | $c(\sigma)$ | Next |
 | --- | --- | --- | --- | --- |
-| 1 | $(\varnothing,\{1\})$ | outside door | $\varnothing$ | the corner room for $<_1$ |
-| 2 | $(\{200\},\{1\})$ | room, type 1 | $\{2\}$ | color $2$ is outside $C$, so add index $2$ |
-| 3 | $(\{200\},\{1,2\})$ | door, type 1 | $\{2\}$ | the other room through this door |
-| 4 | $(\{110,200\},\{1,2\})$ | room, type 1 | $\{3,2\}$ | color $3$ is outside $C$, so add index $3$ |
-| 5 | $(\{110,200\},\{1,2,3\})$ | door, type 1 | $\{3,2\}$ | the other room through this door |
-| 6 | $(\{011,110,200\},\{1,2,3\})$ | colorful room | $\{1,3,2\}$ | stop |
+| 1 | $(\varnothing,\{1\})$ | outside&nbsp;door | $\varnothing$ | the corner room for $<_1$ |
+| 2 | $(\{200\},\{1\})$ | room,&nbsp;type&nbsp;1 | $\{2\}$ | color $2$ is outside $C$, so add index $2$ |
+| 3 | $(\{200\},\{1,2\})$ | door,&nbsp;type&nbsp;1 | $\{2\}$ | the other room through this door |
+| 4 | $(\{110,200\},\{1,2\})$ | room,&nbsp;type&nbsp;1 | $\{3,2\}$ | color $3$ is outside $C$, so add index $3$ |
+| 5 | $(\{110,200\},\{1,2,3\})$ | door,&nbsp;type&nbsp;1 | $\{3,2\}$ | the other room through this door |
+| 6 | $(\{011,110,200\},\{1,2,3\})$ | colorful&nbsp;room | $\{1,3,2\}$ | stop |
+:::
 
 :::{figure} assets/building-walk.svg
 :alt: The building of the six-point example, with a small mark before each good for its color. Most rooms and doors are gray. A highlighted path with steps numbered 1 to 6 runs from the outside door of index 1 into the room ({200}, {1}), through a door into the room ({110, 200}, {1, 2}), and through a second door into the room ({011, 110, 200}, {1, 2, 3}), which has a heavy border.
@@ -181,14 +185,14 @@ The walk never revisits a room or a door, because each has at most two unlocked 
 {span .classic-runin}`Figure 7.` The walk of type 1 in the building of [Chapter 1](./rooms-and-doors.md#six-points). Each good carries the mark of its color: a disc for color 1, a ring for color 2, a triangle for color 3. The locked rooms and doors are gray. The numbers are the steps of the table, and the room with the heavy border is colorful.
 :::
 
+On the grid of spacing $1/8$ there are three colorful rooms, A, B and C in [Figure 1](./index.md). The walks of types 1 and 2 end in A. The remaining two colorful rooms, B and C, are joined to each other by a path of nearly colorful rooms of type 1, and again by one of type 2. The walk of type 3 ends in C instead, and then A and B are paired. The total is odd, as the theorem predicts. [Chapter 6](./paths.md) proves that this pairing always happens.
+
 :::{figure} assets/walk.svg
 :alt: A triangle of 45 grid points marked by color. Numbers 1 to 6 mark rooms along the bottom edge from the left corner toward the middle, then a triangle just above the edge, which is the colorful room.
 :width: 460px
 
 {span .classic-runin}`Figure 8.` The walk of type 1 on the grid of spacing $1/8$. Rooms 1 to 5 lie on the bottom edge, and color 3 first appears in room 5. Room 6 is colorful.
 :::
-
-On the grid of spacing $1/8$ there are three colorful rooms, A, B and C in [Figure 1](./index.md). The walks of types 1 and 2 end in A. The remaining two colorful rooms, B and C, are joined to each other by a path of nearly colorful rooms of type 1, and again by one of type 2. The walk of type 3 ends in C instead, and then A and B are paired. The total is odd, as the theorem predicts. [Chapter 6](./paths.md) proves that this pairing always happens.
 
 (parity)=
 ## The parity count in Lean

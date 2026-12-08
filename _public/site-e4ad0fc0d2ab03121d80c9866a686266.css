@@ -942,6 +942,17 @@ main .article table td a {
   font-weight: 400;
 }
 
+/* A table with long cells, such as Lean names: a smaller face and tighter
+   columns, so that no column is pushed out of the text block or squeezed
+   to a few words a line. */
+main .article .bw-compact-table table {
+  font-size: 0.875em;
+}
+
+main .article .bw-compact-table table :is(th, td) {
+  padding-inline: 0.5rem;
+}
+
 /* Numbered results, as in a paper. */
 main .classic-result {
   counter-increment: bw-result;
@@ -1618,5 +1629,9 @@ main .article .myst-tab-item-text > div > aside.myst-proof {
     width: max-content;
     min-width: 100%;
     max-width: 40rem;
+  }
+
+  main .article table :is(th, td) {
+    padding-inline: 0.5rem;
   }
 }

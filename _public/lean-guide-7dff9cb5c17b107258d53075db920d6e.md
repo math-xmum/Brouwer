@@ -118,6 +118,9 @@ A good order for a first reading is `Scarf.lean` through the definitions and `in
 
 ## Main declarations
 
+:::{div}
+:class: bw-compact-table
+
 | Result | Declaration | Source |
 | --- | --- | --- |
 | Shape of a dominant set | `IndexedLOrder.keylemma_of_dominant` | [Scarf.lean:138](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Scarf.lean#L138) |
@@ -132,3 +135,4 @@ A good order for a first reading is `Scarf.lean` through the definitions and `in
 | Components of $G_i$ | `ScarfPath.component_structure` | [ScarfPath.lean:578](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/ScarfPath.lean#L578) |
 | Replacement step | `Primitive.IsPrimitive.erase_replacement` | [Primitive.lean:656](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Primitive.lean#L656) |
 | Trace to a fully colored set | `Primitive.Trace.nonempty` | [Primitive.lean:1515](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Primitive.lean#L1515) |
+:::

@@ -94,9 +94,11 @@ The obvious way back is to normalize each block: divide the block by its sum $s_
 
 For $x\in\Delta_N$ let
 $$
-d(x)=\sum_i\max\bigl(0,\ w_i-s_i(x)\bigr),\qquad
-t(x)=\frac{d(x)}{1+d(x)},\qquad
-x'=(1-t)\,x+t\,u.
+\begin{aligned}
+d(x)&=\sum_i\max\bigl(0,\ w_i-s_i(x)\bigr),\\[4pt]
+t(x)&=\frac{d(x)}{1+d(x)},\\[6pt]
+x'&=(1-t)\,x+t\,u.
+\end{aligned}
 $$
 The retraction is $p(x)_i(j)=x'_{(i,j)}/s_i(x')$.
 :::
@@ -178,7 +180,10 @@ The map $p$ is continuous and $p(e(y))=y$ for every $y\in P$.
 
 {span .classic-runin}`A worked example.` Two blocks of sizes $2$ and $3$, so $N=5$ and $w=(2/5,3/5)$. Take $x=(0.7,\,0.3\mid0,\,0,\,0)$, whose second block is empty. Then $d=0.6$, $t=0.375$, and
 $$
-x'=0.625\,x+0.375\,u=(0.5125,\ 0.2625\mid0.075,\ 0.075,\ 0.075),
+\begin{aligned}
+x'&=0.625\,x+0.375\,u\\
+&=(0.5125,\ 0.2625\mid0.075,\ 0.075,\ 0.075),
+\end{aligned}
 $$
 with block sums $0.775$ and $0.225$. Normalizing gives
 $$
@@ -258,6 +263,7 @@ The proof is the first section of this chapter with $X=\Delta_N$, $Y=P$, and {pr
    :::{dropdown} Answer
    The block sums are $0$ and $1$, so $d=0.4$ and $t=2/7$. Then $x'=\tfrac57x+\tfrac27u$. The first block is $(2/35,\,2/35)$. The second is $(14/70,\,19/70,\,29/70)$, with sum $31/35$. Normalizing,
    $$
-   p(x)=\Bigl(\bigl(\tfrac12,\ \tfrac12\bigr),\ \bigl(\tfrac{14}{62},\ \tfrac{19}{62},\ \tfrac{29}{62}\bigr)\Bigr)\approx\bigl((0.5,\,0.5),\ (0.226,\,0.306,\,0.468)\bigr).
+   p(x)=\Bigl(\bigl(\tfrac12,\ \tfrac12\bigr),\ \bigl(\tfrac{14}{62},\ \tfrac{19}{62},\ \tfrac{29}{62}\bigr)\Bigr),
    $$
+   which is about $\bigl((0.5,\,0.5),\ (0.226,\,0.306,\,0.468)\bigr)$.
    :::

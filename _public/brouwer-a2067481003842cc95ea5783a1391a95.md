@@ -64,7 +64,10 @@ T_l=\Bigl\{x\in\{0,1,\dots,l\}^n : \sum_k x_k=l\Bigr\}.
 $$
 The point $x\in T_l$ stands for $x/l\in\Delta$. For each index $i$ order $T_l$ by the $i$-th coordinate and break ties lexicographically:
 $$
-x<_i y \iff x_i<y_i, \text{ or } x_i=y_i \text{ and } x \text{ precedes } y \text{ lexicographically}.
+\begin{gathered}
+x<_i y \iff x_i<y_i, \text{ or}\\
+x_i=y_i \text{ and } x \text{ precedes } y \text{ lexicographically}.
+\end{gathered}
 $$
 These are linear orders, so Scarf's theorem applies with goods $T_l$ and indices $\{1,\dots,n\}$. The proof uses only one property of the orders.
 
@@ -175,11 +178,17 @@ Otherwise $\sum_{k\in C}(m_k+1)\le l$, and there is a point $M\in T_l$ with $M_k
 
 Now let $x\in\sigma$. For $i\in C$,
 $$
-x_i-m_i\le\sum_{k\in C}(x_k-m_k)\le l-\sum_{k\in C}m_k<|C|\le n.
+\begin{aligned}
+x_i-m_i&\le\sum_{k\in C}(x_k-m_k)\\
+&\le l-\sum_{k\in C}m_k<|C|\le n.
+\end{aligned}
 $$
 For $i\notin C$,
 $$
-x_i\le l-\sum_{k\in C}x_k\le l-\sum_{k\in C}m_k<|C|\le n.
+\begin{aligned}
+x_i&\le l-\sum_{k\in C}x_k\\
+&\le l-\sum_{k\in C}m_k<|C|\le n.
+\end{aligned}
 $$
 So every coordinate of a point of $\sigma$ lies in a window of width less than $n$, which gives both bounds.
 :::
