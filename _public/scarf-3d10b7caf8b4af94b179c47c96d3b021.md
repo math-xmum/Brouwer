@@ -15,19 +15,23 @@ Color the goods with the indices. Scarf's theorem says that some room is colorfu
 
 Keep the finite set $T$ with orders $<_i$ indexed by $I$ from [Chapter 1](./rooms-and-doors.md). A **coloring** is any map $c:T\to I$. For a cell $(\sigma,C)$ write $c(\sigma)$ for the set of colors used on $\sigma$.
 
+`````{tab-set}
+````{tab-item} Mathematics
+:sync: math
+
 :::{prf:definition} Colorful and nearly colorful cells
 :label: def-colorful
 
 A cell $(\sigma,C)$ is **colorful** if $c(\sigma)=C$. It is **nearly colorful** if exactly one index of $C$ is missing from $c(\sigma)$. That index is its **type**.
 :::
+````
 
-A colorful cell is a room, because $|\sigma|\ge|c(\sigma)|=|C|\ge|\sigma|$. It then uses every color of $C$ exactly once.
+````{tab-item} Lean
+:sync: lean
 
-:::{div}
-:class: bw-lean-trail
-
-Lean · [`isColorful`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Scarf.lean#L1129) · [`isNearlyColorful`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Scarf.lean#L1131) · [`isTypedNC`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Scarf.lean#L1133)
-:::
+- [`isColorful`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Scarf.lean#L1129) {span .bw-lean-file}`Scarf.lean`
+- [`isNearlyColorful`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Scarf.lean#L1131) {span .bw-lean-file}`Scarf.lean`
+- [`isTypedNC`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Scarf.lean#L1133) {span .bw-lean-file}`Scarf.lean`
 
 ```lean
 def isColorful : Prop := IST.isCell σ C ∧ σ.image c = C
@@ -36,20 +40,26 @@ def isNearlyColorful : Prop :=
 def isTypedNC (i : I) (σ : Finset T) (C : Finset I) : Prop :=
   IST.isCell σ C ∧ (C \ σ.image c) = {i}
 ```
+````
+`````
+
+A colorful cell is a room, because $|\sigma|\ge|c(\sigma)|=|C|\ge|\sigma|$. It then uses every color of $C$ exactly once.
+
+`````{tab-set}
+````{tab-item} Mathematics
+:sync: math
 
 :::{prf:theorem} Scarf
 :label: thm-scarf
 
 For every coloring $c:T\to I$ there is a colorful room. The number of colorful rooms is odd.
 :::
+````
 
-The Lean statement records existence. Its proof establishes an odd count of incidences between colorful rooms and doors of one type, and that count equals the number of colorful rooms.
+````{tab-item} Lean
+:sync: lean
 
-:::{div}
-:class: bw-lean-trail
-
-Lean · [`IndexedLOrder.Scarf`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Scarf.lean#L2164)
-:::
+- [`IndexedLOrder.Scarf`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Scarf.lean#L2164) {span .bw-lean-file}`Scarf.lean`
 
 ```lean
 theorem Scarf : (IST.colorful c).Nonempty
@@ -57,15 +67,31 @@ theorem Scarf : (IST.colorful c).Nonempty
 
 Here `IST.colorful c` is the finite set of colorful pairs $(\sigma,C)$. The theorem assumes that $T$, $I$ are finite and nonempty.
 
+The Lean statement records existence. Its proof establishes an odd count of incidences between colorful rooms and doors of one type, and that count equals the number of colorful rooms.
+````
+`````
+
 ## Four facts about colors
 
 These lemmas follow Ivanov's notes, Lemmas 4 to 7. Each is a short count. Fix a coloring $c$.
+
+`````{tab-set}
+````{tab-item} Mathematics
+:sync: math
 
 :::{prf:lemma} Ends of the walk
 :label: lem-ends
 
 For every $i$ there is exactly one outside door of type $i$, namely $(\varnothing,\{i\})$. Every door of a colorful room is nearly colorful, and among them there is exactly one door of each type.
 :::
+````
+
+````{tab-item} Lean
+:sync: lean
+
+- [`NC_of_outsidedoor`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Scarf.lean#L1192) {span .bw-lean-file}`Scarf.lean`
+````
+`````
 
 :::{div}
 :class: bw-proof
@@ -73,11 +99,23 @@ For every $i$ there is exactly one outside door of type $i$, namely $(\varnothin
 {span .classic-runin}`Proof.` The outside doors are the pairs $(\varnothing,\{i\})$, and the missing color of $(\varnothing,\{i\})$ is $i$. Let $(\sigma,C)$ be colorful, so $c$ is a bijection from $\sigma$ onto $C$. Removing $x$ from $\sigma$ gives a door of type $c(x)$. Adding $j\notin C$ gives a door of type $j$. These types run over $C$ and over $I\setminus C$ once each.
 :::
 
+`````{tab-set}
+````{tab-item} Mathematics
+:sync: math
+
 :::{prf:lemma} Types are inherited
 :label: lem-inherit
 
 If a nearly colorful door $(\tau,D)$ is a door of the room $(\sigma,C)$, then $(\sigma,C)$ is either colorful or nearly colorful of the same type as $(\tau,D)$.
 :::
+````
+
+````{tab-item} Lean
+:sync: lean
+
+- [`NC_or_C_of_door`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Scarf.lean#L1212) {span .bw-lean-file}`Scarf.lean`
+````
+`````
 
 :::{div}
 :class: bw-proof
@@ -85,11 +123,24 @@ If a nearly colorful door $(\tau,D)$ is a door of the room $(\sigma,C)$, then $(
 {span .classic-runin}`Proof.` Passing from the door to the room adds a good or removes an index, so $C\setminus c(\sigma)\subseteq D\setminus c(\tau)$. The right side has one element. If the left side is empty the room is colorful. Otherwise both sides are the same single index.
 :::
 
+`````{tab-set}
+````{tab-item} Mathematics
+:sync: math
+
 :::{prf:lemma} Two exits
 :label: lem-two-exits
 
 A nearly colorful room has exactly two nearly colorful doors.
 :::
+````
+
+````{tab-item} Lean
+:sync: lean
+
+- [`card_of_NCcell`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Scarf.lean#L1316) {span .bw-lean-file}`Scarf.lean`
+- [`doors_of_NCroom`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Scarf.lean#L1507) {span .bw-lean-file}`Scarf.lean`
+````
+`````
 
 :::{div}
 :class: bw-proof
@@ -99,12 +150,6 @@ A nearly colorful room has exactly two nearly colorful doors.
 {span .classic-runin}`Two goods share a color.` Say $c(x)=c(y)$ with $x\ne y$. Then $c(\sigma)=C-i$, and the nearly colorful doors are $(\sigma-x,C)$ and $(\sigma-y,C)$. Removing any other good loses a second color, and adding an index adds a second missing color.
 
 {span .classic-runin}`One good has an outside color.` Then $c$ is injective on $\sigma$ and exactly one $y\in\sigma$ has $c(y)\notin C$. The nearly colorful doors are $(\sigma-y,C)$ and $(\sigma,C+c(y))$.
-:::
-
-:::{div}
-:class: bw-lean-trail
-
-Lean · [`NC_of_outsidedoor`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Scarf.lean#L1192) · [`NC_or_C_of_door`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Scarf.lean#L1212) · [`card_of_NCcell`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Scarf.lean#L1316) · [`doors_of_NCroom`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Scarf.lean#L1507)
 :::
 
 (the-walk)=
@@ -141,6 +186,10 @@ On the grid of spacing $1/8$ there are three colorful rooms, A, B and C in [Figu
 (parity)=
 ## The parity count in Lean
 
+`````{tab-set}
+````{tab-item} Mathematics
+:sync: math
+
 Lean does not follow the walk. It counts pairs. Fix $i$ and let $P$ be the set of pairs
 $$
 \bigl((\tau,D),(\sigma,C)\bigr)
@@ -152,12 +201,16 @@ where $(\tau,D)$ is a nearly colorful door of type $i$ and a door of the room $(
 {span .classic-runin}`Grouped by rooms.` A room in a pair is colorful or nearly colorful of type $i$, by {prf:ref}`lem-inherit`. A colorful room lies in exactly one pair, by {prf:ref}`lem-ends`. A nearly colorful room of type $i$ lies in exactly two, by {prf:ref}`lem-two-exits`. So $|P|$ has the parity of the number of colorful rooms.
 
 Hence the number of colorful rooms is odd, and in particular it is not zero.
+````
 
-:::{div}
-:class: bw-lean-trail
+````{tab-item} Lean
+:sync: lean
 
-Lean · [`doubleCountingSet`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Scarf.lean#L1787) · [`exists_filter_isOutsideDoor_eq_singleton`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Scarf.lean#L1793) · [`card_internalDoor_fiber_eq_two`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Scarf.lean#L1919) · [`card_doubleCountingSet_fiber_eq_two`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Scarf.lean#L2046) · [`odd_card_filter_isColorful`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Scarf.lean#L2149)
-:::
+- [`doubleCountingSet`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Scarf.lean#L1787) {span .bw-lean-file}`Scarf.lean`
+- [`exists_filter_isOutsideDoor_eq_singleton`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Scarf.lean#L1793) {span .bw-lean-file}`Scarf.lean`
+- [`card_internalDoor_fiber_eq_two`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Scarf.lean#L1919) {span .bw-lean-file}`Scarf.lean`
+- [`card_doubleCountingSet_fiber_eq_two`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Scarf.lean#L2046) {span .bw-lean-file}`Scarf.lean`
+- [`odd_card_filter_isColorful`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Scarf.lean#L2149) {span .bw-lean-file}`Scarf.lean`
 
 ```lean
 abbrev doubleCountingSet (i : I) :=
@@ -167,6 +220,8 @@ abbrev doubleCountingSet (i : I) :=
 ```
 
 The set `doubleCountingSet c i` is $P$, taken inside all pairs of pairs of finite sets, which is a finite type. The last step is the arithmetic fact that $a+b=c+d$ with $a$ odd and $b,d$ even forces $c$ to be odd.
+````
+`````
 
 ## Exercises
 

@@ -18,17 +18,22 @@ $$
 \Delta=\Bigl\{x\in\mathbb R^n : x_k\ge0 \text{ for all } k,\ \sum_k x_k=1\Bigr\}.
 $$
 
+`````{tab-set}
+````{tab-item} Mathematics
+:sync: math
+
 :::{prf:theorem} Brouwer
 :label: thm-brouwer
 
 Every continuous map $f:\Delta\to\Delta$ has a fixed point.
 :::
+````
 
-:::{div}
-:class: bw-lean-trail
+````{tab-item} Lean
+:sync: lean
 
-Lean · [`Gametheory.finiteSimplex`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Simplex.lean#L6) · [`Brouwer`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer.lean#L737)
-:::
+- [`Gametheory.finiteSimplex`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Simplex.lean#L6) {span .bw-lean-file}`Simplex.lean`
+- [`Brouwer`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer.lean#L737) {span .bw-lean-file}`Brouwer.lean`
 
 ```lean
 def finiteSimplex (R X : Type*) [Semiring R] [PartialOrder R]
@@ -41,6 +46,8 @@ theorem Brouwer (hf : Continuous f) : ∃ x, f x = x
 ```
 
 Here `n : ℕ+` is a positive natural number, so the simplex is nonempty. Lean numbers the coordinates $0,\dots,n-1$. This site numbers them $1,\dots,n$. Ivanov's notes use $n+1$ coordinates where Lean uses $n$.
+````
+`````
 
 The proof has three steps.
 
@@ -61,17 +68,24 @@ x<_i y \iff x_i<y_i, \text{ or } x_i=y_i \text{ and } x \text{ precedes } y \tex
 $$
 These are linear orders, so Scarf's theorem applies with goods $T_l$ and indices $\{1,\dots,n\}$. The proof uses only one property of the orders.
 
+`````{tab-set}
+````{tab-item} Mathematics
+:sync: math
+
 :::{prf:lemma} Key property of the orders
 :label: lem-keyprop
 
 If $x_i<y_i$ then $x<_i y$.
 :::
+````
 
-:::{div}
-:class: bw-lean-trail
+````{tab-item} Lean
+:sync: lean
 
-Lean · [`TT`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer.lean#L21) · [`TT.Ilt`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer.lean#L57) · [`TT.Ilt_keyprop`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer.lean#L93) · [`TTtostdSimplex`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer.lean#L41)
-:::
+- [`TT`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer.lean#L21) {span .bw-lean-file}`Brouwer.lean`
+- [`TT.Ilt`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer.lean#L57) {span .bw-lean-file}`Brouwer.lean`
+- [`TT.Ilt_keyprop`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer.lean#L93) {span .bw-lean-file}`Brouwer.lean`
+- [`TTtostdSimplex`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer.lean#L41) {span .bw-lean-file}`Brouwer.lean`
 
 ```lean
 abbrev TT := {x : Πₗ (_ : Fin n), Fin (l+1) | ∑ i, (x i : ℕ) = l}
@@ -80,21 +94,30 @@ abbrev TT.Ilt (x y : TT n l) := toLex (x i, x) < toLex (y i, y)
 ```
 
 The type `Πₗ` is the function type with its lexicographic order, so `toLex (x i, x)` compares first the $i$-th coordinate and then the whole vector.
+````
+`````
 
 (the-coloring)=
 ## The coloring
+
+`````{tab-set}
+````{tab-item} Mathematics
+:sync: math
 
 Color $x\in T_l$ by an index $i$ with
 $$
 \frac{x_i}{l}\le f\Bigl(\frac xl\Bigr)_i.
 $$
 Such an index exists. Both $x/l$ and $f(x/l)$ have coordinates summing to $1$, so they cannot satisfy $x_k/l>f(x/l)_k$ for every $k$. Any choice of index works. Lean picks one with `Classical.choice`. The figures on this site take the least one.
+````
 
-:::{div}
-:class: bw-lean-trail
+````{tab-item} Lean
+:sync: lean
 
-Lean · [`stdSimplex.upidx`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer.lean#L378) · [`Fcolor`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer.lean#L399)
-:::
+- [`stdSimplex.upidx`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer.lean#L378) {span .bw-lean-file}`Brouwer.lean`
+- [`Fcolor`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer.lean#L399) {span .bw-lean-file}`Brouwer.lean`
+````
+`````
 
 {span .classic-runin}`The running example.` The figures use $n=3$ and the linear map $f(x)=Ax$ with
 $$
@@ -106,6 +129,10 @@ Each column of $A$ sums to $1$, so $f$ maps $\Delta$ to itself. Its fixed point 
 
 This is the only place where the geometry of the simplex enters. Measure in grid units, so that coordinates of points of $T_l$ are integers.
 
+`````{tab-set}
+````{tab-item} Mathematics
+:sync: math
+
 :::{prf:theorem} Size bounds
 :label: thm-size
 
@@ -115,6 +142,27 @@ $$
 $$
 and $x_i<n+1$ for every $x\in\sigma$ and $i\notin C$.
 :::
+````
+
+````{tab-item} Lean
+:sync: lean
+
+- [`size_bound_key`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer.lean#L100) {span .bw-lean-file}`Brouwer.lean`
+- [`size_bound_in`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer.lean#L210) {span .bw-lean-file}`Brouwer.lean`
+- [`size_bound_out`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer.lean#L323) {span .bw-lean-file}`Brouwer.lean`
+
+```lean
+theorem size_bound_in (σ : Finset (TT n l)) (C : Finset (Fin n))
+    (h : TT.ILO.isDominant σ C) :
+    ∀ x ∈ σ, ∀ y ∈ σ, ∀ i : Fin n,
+      abs ((x i : ℤ) - (y i : ℤ)) < 2 * (n + 1)
+
+theorem size_bound_out (σ : Finset (TT n l)) (C : Finset (Fin n))
+    (h : TT.ILO.isDominant σ C) :
+    ∀ x ∈ σ, ∀ i ∉ C, (x i : ℤ) < n + 1
+```
+````
+`````
 
 :::{div}
 :class: bw-proof
@@ -138,23 +186,6 @@ So every coordinate of a point of $\sigma$ lies in a window of width less than $
 
 The proof gives the constant $n$ in place of $2(n+1)$ and $n+1$. The Lean statements use the weaker constants, which are all the limit needs: after dividing by $l$, the diameter of $\sigma$ is $O(n/l)$.
 
-:::{div}
-:class: bw-lean-trail
-
-Lean · [`size_bound_key`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer.lean#L100) · [`size_bound_in`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer.lean#L210) · [`size_bound_out`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer.lean#L323)
-:::
-
-```lean
-theorem size_bound_in (σ : Finset (TT n l)) (C : Finset (Fin n))
-    (h : TT.ILO.isDominant σ C) :
-    ∀ x ∈ σ, ∀ y ∈ σ, ∀ i : Fin n,
-      abs ((x i : ℤ) - (y i : ℤ)) < 2 * (n + 1)
-
-theorem size_bound_out (σ : Finset (TT n l)) (C : Finset (Fin n))
-    (h : TT.ILO.isDominant σ C) :
-    ∀ x ∈ σ, ∀ i ∉ C, (x i : ℤ) < n + 1
-```
-
 ## Passing to the limit
 
 :::{figure} assets/shrinking-rooms.svg
@@ -163,6 +194,10 @@ theorem size_bound_out (σ : Finset (TT n l)) (C : Finset (Fin n))
 
 {span .classic-runin}`Figure 4.` The colorful room reached by the walk of type 1, on grids of spacing $1/4$, $1/16$ and $1/64$. The cross is the fixed point $z$. The color regions are visible on the finest grid: each meets the others near $z$.
 :::
+
+`````{tab-set}
+````{tab-item} Mathematics
+:sync: math
 
 For every $l$ choose a colorful room $(\sigma_l,C_l)$ on $T_l$ and a point $x^{(l)}\in\sigma_l$. Then refine twice.
 
@@ -180,14 +215,21 @@ $$
 1=\sum_{i\in C}z_i\le\sum_{i\in C}f(z)_i\le\sum_{i}f(z)_i=1.
 $$
 Equality holds throughout. So $f(z)_i=0=z_i$ for $i\notin C$, and $f(z)_i=z_i$ for $i\in C$ because each term of the first sum is at most the corresponding term of the second. Hence $f(z)=z$.
+````
 
-:::{div}
-:class: bw-lean-trail
+````{tab-item} Lean
+:sync: lean
 
-Lean · [`room_seq`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer.lean#L401) · [`gpkg`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer.lean#L506) · [`hpkg`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer.lean#L567) · [`tendsto_diam_to_zero`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer.lean#L575) · [`dominant_coords_tend_to_zero`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer.lean#L516) · [`f_coords_ge_z_coords`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer.lean#L642)
-:::
+- [`room_seq`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer.lean#L401) {span .bw-lean-file}`Brouwer.lean`
+- [`gpkg`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer.lean#L506) {span .bw-lean-file}`Brouwer.lean`
+- [`hpkg`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer.lean#L567) {span .bw-lean-file}`Brouwer.lean`
+- [`tendsto_diam_to_zero`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer.lean#L575) {span .bw-lean-file}`Brouwer.lean`
+- [`dominant_coords_tend_to_zero`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer.lean#L516) {span .bw-lean-file}`Brouwer.lean`
+- [`f_coords_ge_z_coords`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer.lean#L642) {span .bw-lean-file}`Brouwer.lean`
 
 The Lean names match the steps. `room_seq f l'` is the colorful room on the grid with $l=l'+1$. `gpkg` packages the first subsequence together with the constant set $C$, and `hpkg` packages the second subsequence with its limit $z$. The final proof of `Brouwer` is the summing argument above, written as a chain of `Finset.sum` inequalities.
+````
+`````
 
 ## Exercises
 

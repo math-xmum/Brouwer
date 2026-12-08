@@ -1409,3 +1409,131 @@ main .bw-colophon p + p {
     padding-inline: 0.9rem;
   }
 }
+
+
+/* ------------------------------------------------------------------
+   Mathematics / Lean tabs. Each statement shows its mathematics by
+   default; the Lean tab holds the declarations that check it, the
+   source and notes on the formal version. All tab sets on a page
+   switch together.
+   ------------------------------------------------------------------ */
+
+main .article .myst-tab-set {
+  margin: 0 0 2rem;
+}
+
+main .article .myst-tab-set-row {
+  gap: 1.4rem;
+  border-bottom: 1px solid var(--bw-rule);
+}
+
+main .article .myst-tab-item-header {
+  padding: 0 0 0.3rem;
+  margin-bottom: -1px;
+  border-bottom: 2px solid transparent;
+  font-family: var(--bw-serif);
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.1em;
+}
+
+main .article .myst-tab-item-header-active {
+  border-bottom-color: var(--bw-accent);
+  color: var(--bw-accent);
+}
+
+main .article .myst-tab-item-header-inactive {
+  color: var(--bw-muted);
+}
+
+main .article .myst-tab-item-header-inactive:hover {
+  color: var(--bw-ink);
+}
+
+main .article .myst-tab-item-body {
+  box-shadow: none;
+  background: transparent;
+}
+
+main .article .myst-tab-item-text {
+  padding: 1rem 0 0;
+}
+
+main .article .myst-tab-item-text > div > :last-child {
+  margin-bottom: 0;
+}
+
+/* The Lean tab: the same panel as a statement, in a cooler rule. */
+main .article .myst-tab-item-text > div:has(.bw-lean-file) {
+  padding: 0.95rem 1.25rem 1rem;
+  border-inline-start: 2px solid var(--bw-rule);
+  background: var(--bw-paper);
+}
+
+main .article .myst-tab-item-text > div:has(.bw-lean-file) > ul {
+  margin: 0 0 0.9rem;
+  padding: 0;
+  list-style: none;
+}
+
+main .article .myst-tab-item-text > div:has(.bw-lean-file) > ul > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 1rem;
+  margin: 0;
+  padding: 0.3rem 0;
+  border-bottom: 1px solid var(--bw-rule);
+  line-height: 1.45;
+}
+
+main .article .myst-tab-item-text > div:has(.bw-lean-file) > ul > li > p {
+  display: contents;
+}
+
+main .article .myst-tab-item-text > div:has(.bw-lean-file) > ul > li a {
+  overflow-wrap: anywhere;
+  color: var(--bw-accent);
+  text-decoration: none;
+}
+
+main .article .myst-tab-item-text > div:has(.bw-lean-file) > ul > li a:hover {
+  text-decoration: underline;
+}
+
+main .article .myst-tab-item-text > div:has(.bw-lean-file) > ul > li a code {
+  font-size: 0.86em;
+}
+
+main .article .bw-lean-file {
+  color: var(--bw-muted);
+  font-size: 0.8em;
+  font-variant-caps: normal;
+}
+
+main .article .bw-lean-file code {
+  font-size: 1em;
+}
+
+main .article .myst-tab-item-text > div:has(.bw-lean-file) .myst-code {
+  margin: 0 0 0.9rem;
+  box-shadow: none;
+}
+
+main .article .myst-tab-item-text > div:has(.bw-lean-file) > p {
+  margin: 0 0 0.6rem;
+  font-size: 0.95em;
+}
+
+/* Inside the tab the statement panel needs no outer margin. */
+main .article .myst-tab-item-text > div > aside.myst-proof {
+  margin: 0;
+}
+
+@media (max-width: 47.999rem) {
+  main .article .myst-tab-item-text > div:has(.bw-lean-file) {
+    padding-inline: 0.9rem;
+  }
+}
