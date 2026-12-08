@@ -147,7 +147,7 @@ There are 13 rooms. A computer search over all pairs $(\sigma,C)$ finds them, an
 | --- | --- |
 | 1 | $(\{200\},\{1\})$, $(\{020\},\{2\})$, $(\{002\},\{3\})$ |
 | 2 | $(\{110,200\},\{1,2\})$, $(\{020,110\},\{1,2\})$, $(\{101,200\},\{1,3\})$, $(\{002,101\},\{1,3\})$ |
-| 2 | $(\{011,101\},\{2,3\})$, $(\{002,101\},\{2,3\})$, $(\{011,110\},\{2,3\})$, $(\{020,110\},\{2,3\})$ |
+|  | $(\{011,101\},\{2,3\})$, $(\{002,101\},\{2,3\})$, $(\{011,110\},\{2,3\})$, $(\{020,110\},\{2,3\})$ |
 | 3 | $(\{011,101,200\},\{1,2,3\})$, $(\{011,110,200\},\{1,2,3\})$ |
 
 {span .classic-runin}`Check one room.` For $(\{110,200\},\{1,2\})$, the minima are $\min_1=110$ and $\min_2=200$. A point beating $110$ in $<_1$ must be $200$, and $200$ does not beat itself in $<_2$. So the set is dominant and the pair is a room.
@@ -259,10 +259,10 @@ $$
    Removing a good from $\sigma$ or adding an index to $C$ keeps dominance by {prf:ref}`lem-dominant`. A room has $|\sigma|$ goods to remove and $|I|-|C|=|I|-|\sigma|$ indices to add, so $|I|$ moves in total, and different moves give different pairs.
    :::
 
-2. In the six-point example, find the two rooms that have the door $(\{200\},\{1,2\})$.
+2. In the six-point example, find the two rooms that have the door $(\{200\},\{1,3\})$. Use the proof of {prf:ref}`lem-internal`, then check the answer in Figure 5.
 
    :::{dropdown} Answer
-   Here $\min_1=\min_2=200$, so $\{a,b\}=\{1,2\}$. The set $M_2$ is the set of points above $200$ in $<_1$, which is empty, so $(\{200\},\{1\})$ is a room. The set $M_1$ is the set of points above $200$ in $<_2$, namely $\{011,110,020\}$, whose $<_1$-greatest element is $110$. The second room is $(\{110,200\},\{1,2\})$.
+   Here $\min_1=\min_3=200$, so $\{a,b\}=\{1,3\}$. The set $M_3$ is the set of points above $200$ in $<_1$, which is empty, so $(\{200\},\{1\})$ is a room. The set $M_1$ is the set of points above $200$ in $<_3$, namely $\{011,101,002\}$, whose $<_1$-greatest element is $101$. The second room is $(\{101,200\},\{1,3\})$.
    :::
 
 3. Why does the six-point example need the lexicographic tie-break? What would go wrong with the order "compare the $i$-th coordinate only"?

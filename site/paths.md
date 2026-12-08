@@ -180,7 +180,7 @@ Scarf's algorithm starts from $I-i$, enters the unique primitive set containing 
 ````{tab-item} Mathematics
 :sync: math
 
-A trace is a fully colored primitive set together with a walk in $G_i$ from the slack boundary to it. Its existence comes from {prf:ref}`thm-components`: the component of the boundary is a path, and its other end is fully colored. Three limits of the statement are worth knowing.
+A trace is a fully colored primitive set together with a walk in $G_i$ from the slack boundary to it. Its existence comes from {prf:ref}`thm-components`: the component of the boundary is a path, and its other end is fully colored.
 ````
 
 ````{tab-item} Lean
@@ -200,13 +200,15 @@ structure Trace (c : T → I) (i : I) where
 theorem Trace.nonempty (c : T → I) (i : I) : Nonempty (Trace c i)
 ```
 
-1. The witness is classical. The theorem returns `Nonempty`, not an algorithm.
-2. A trace stores a walk in the graph, not a list of replacement steps.
-3. The walk is not asserted to be free of backtracking.
-
 An optional `Primitive.Coordinate` section builds Scarf's coordinate model: orders defined by real coordinates of the goods, slack vectors with large entries, and the replacement step in that model. {span .bw-sources}`[Interface guide](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/docs/repository-guide/scarf-primitive.md) · [Client examples](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Examples/ScarfPrimitive.lean)`
 ````
 `````
+
+Three limits of the Lean statement are worth knowing.
+
+1. The witness is classical. The theorem returns `Nonempty`, not an algorithm.
+2. A trace stores a walk in the graph, not a list of replacement steps.
+3. The walk is not asserted to be free of backtracking.
 
 ## Exercises
 

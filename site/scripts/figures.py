@@ -166,7 +166,7 @@ def cell_key(cell):
     s, C = cell
     return " ".join(sorted(nm(x) for x in s)) + "|" + "".join(str(i + 1) for i in sorted(C))
 
-MUTED = "#b4b9b3"
+MUTED = "#9aa09a"
 MARK = ["\u25cf", "\u25cb", "\u25b2"]              # the marks of colors 1, 2, 3 in the grid figures
 
 def room_box(x, y, cell, emph=False, c=None, muted=False):
