@@ -1,6 +1,8 @@
 /* User Provided Stylesheet */
 
-@import url("https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..600&family=Source+Sans+3:wght@400;500;600;700&display=swap");
+/* Upright and italic: statements, captions and proofs are set in italic,
+   and without the italic face the browser slants the upright one. */
+@import url("https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400..600&display=swap");
 
 html {
   --bw-ink: #172b2a;
@@ -442,11 +444,6 @@ main .bw-milestones ul {
   list-style: none;
 }
 
-main .bw-milestones li {
-  padding: 0.75rem 0;
-  border-block-end: 1px solid var(--bw-rule);
-}
-
 main .bw-milestones li strong:first-child {
   color: var(--bw-accent);
 }
@@ -546,7 +543,7 @@ main .katex-display {
 }
 
 @media (min-width: 64rem) {
-  main article:has(> .bw-home) > :is(.myst-fm-block, .bw-home, .bw-reading-links, .bw-colophon, h2) {
+  main article:has(> .bw-home) > :is(.myst-fm-block, .bw-home, .bw-milestones, .bw-reading-links, .bw-colophon, h2) {
     grid-column: body-start / page-inset-end;
     width: 100%;
     max-width: 66rem;
@@ -631,10 +628,13 @@ main .article > h2 {
   border-top: 0;
   padding-top: 0;
   text-align: center;
-  font-size: 1.15rem;
+  /* Small capitals stand about half as tall as the type size, so the head
+     needs this size to outweigh the text and the statement labels. */
+  font-size: 1.5rem;
   font-weight: 500;
   font-variant-caps: all-small-caps;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
+  line-height: 1.25;
 }
 
 main article:not(:has(.bw-home)) > h2::before {
@@ -645,8 +645,8 @@ main article:not(:has(.bw-home)) > h2::before {
 main .article > h2::after {
   content: "";
   display: block;
-  width: 2.5rem;
-  margin: 0.55rem auto 0;
+  width: 3rem;
+  margin: 0.6rem auto 0;
   border-top: 1px solid var(--bw-rule);
 }
 
@@ -1019,7 +1019,11 @@ main .bw-home figure figcaption .classic-runin {
   color: var(--bw-ink);
 }
 
-.dark main .bw-home figure img {
+/* The figures are dark ink on a transparent ground, so every one is
+   inverted on the dark page. The border colour is the one the filter
+   turns back into the rule colour. */
+.dark main figure img {
+  border-color: #a4bfb7;
   filter: invert(0.88) hue-rotate(180deg);
 }
 
@@ -1146,20 +1150,33 @@ main .bw-lean-trail code {
   font-size: 0.95em;
 }
 
-/* Lean source: a ruled block on paper, no card. */
-main .article pre {
+/* Lean source: a ruled block on paper, no card. The rule and the paper
+   belong to the block, so the padding keeps the code clear of the rule.
+   The theme has no Lean grammar and sets the code as plain text. */
+main .article .myst-code {
   border: 0;
   border-inline-start: 2px solid var(--bw-rule);
   border-radius: 0;
+  box-shadow: none;
   background: var(--bw-paper);
-  font-size: 0.82rem;
-  line-height: 1.55;
 }
 
-main .article div:has(> pre) {
+main .article .myst-code-body {
+  padding: 0.8rem 1.1rem;
   border: 0;
   box-shadow: none;
   background: transparent;
+}
+
+main .article pre {
+  border: 0;
+  border-radius: 0;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+main .article pre code {
+  font-size: inherit;
 }
 
 /* Folded answers. */
@@ -1351,16 +1368,43 @@ main .bw-home-current > p:last-child {
   row-gap: 0.6rem;
 }
 
+/* The chain of results: four steps on one rule, each marked by a node.
+   They sit side by side where there is room and fold to two rows or one
+   column where there is not. */
 main .bw-milestones {
-  margin-bottom: 1.75rem;
+  margin-bottom: 2rem;
+}
+
+main .bw-milestones ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr));
+  row-gap: 1.75rem;
 }
 
 main .bw-milestones li {
-  padding-block: 1.1rem;
+  position: relative;
+  margin: 0;
+  padding: 1.2rem 1.5rem 0 0;
+  border-block-start: 1px solid var(--bw-ink);
+  border-block-end: 0;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
 }
 
-main .bw-milestones li:first-child {
-  padding-top: 0;
+main .bw-milestones li::before {
+  position: absolute;
+  inset-block-start: -0.25rem;
+  inset-inline-start: 0;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--bw-accent);
+  content: "";
+}
+
+main .bw-milestones li strong:first-child {
+  display: block;
+  margin-bottom: 0.3rem;
 }
 
 main .bw-reading-links {
@@ -1422,7 +1466,10 @@ main .article .myst-tab-set {
   margin: 0 0 2rem;
 }
 
+/* The tabs wrap, so the row never scrolls. The theme's overflow-x: auto
+   also made it scroll vertically by the pixel the tabs hang over the rule. */
 main .article .myst-tab-set-row {
+  overflow: visible;
   gap: 1.4rem;
   border-bottom: 1px solid var(--bw-rule);
 }
@@ -1517,9 +1564,16 @@ main .article .bw-lean-file code {
   font-size: 1em;
 }
 
+/* The panel is already ruled paper: the source inside it needs no frame
+   of its own and lines up with the declarations above it. */
 main .article .myst-tab-item-text > div:has(.bw-lean-file) .myst-code {
   margin: 0 0 0.9rem;
-  box-shadow: none;
+  border: 0;
+  background: transparent;
+}
+
+main .article .myst-tab-item-text > div:has(.bw-lean-file) .myst-code-body {
+  padding: 0.2rem 0;
 }
 
 main .article .myst-tab-item-text > div:has(.bw-lean-file) > p {
@@ -1535,5 +1589,22 @@ main .article .myst-tab-item-text > div > aside.myst-proof {
 @media (max-width: 47.999rem) {
   main .article .myst-tab-item-text > div:has(.bw-lean-file) {
     padding-inline: 0.9rem;
+  }
+}
+
+
+/* ------------------------------------------------------------------
+   Tables on a narrow screen. A column of formulas cannot wrap, so the
+   table is wider than the page and scrolls sideways in its wrapper
+   whatever the other columns do. Squeezing those to a word per line
+   only made each row several lines tall: let the table take the width
+   its text asks for, up to a readable measure.
+   ------------------------------------------------------------------ */
+
+@media (max-width: 47.999rem) {
+  main .article table {
+    width: max-content;
+    min-width: 100%;
+    max-width: 40rem;
   }
 }
