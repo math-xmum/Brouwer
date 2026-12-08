@@ -495,6 +495,20 @@ main .bw-colophon p {
   margin: 0;
 }
 
+/* KaTeX sets mathematics at 1.21em, which suits a text face with a small
+   x-height. Beside Source Serif 4 that makes capitals, digits and brackets
+   a fifth taller than the words around them. */
+main .katex {
+  font-size: 1.1em;
+}
+
+/* Each piece of an inline formula is an inline block, and a browser may
+   break the line after one even before a comma or a full stop. The last
+   piece is set inline so that punctuation stays with the formula. */
+main :not(.katex-display) > .katex > .katex-html > .base:last-child {
+  display: inline;
+}
+
 main .katex-display {
   overflow-x: auto;
   overflow-y: hidden;
