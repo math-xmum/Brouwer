@@ -24,35 +24,54 @@ So it suffices to embed the product in a simplex and retract back.
 
 ## Flat coordinates
 
+`````{tab-set}
+````{tab-item} Mathematics
+:sync: math
+
 Fix finitely many blocks $i\in I$ with sizes $n_i\ge1$, and let $N=\sum_i n_i$. The product is
 $$
 P=\prod_{i\in I}\Delta_{n_i},
 $$
 and the large simplex is $\Delta_N$. List the coordinates of $\Delta_N$ block by block. A coordinate is then a pair $(i,j)$ with $1\le j\le n_i$. In Lean, `index_combine` and `index_split` are the two directions of the bijection between $\{0,\dots,N-1\}$ and such pairs, with block $i$ starting at the prefix sum of the earlier sizes. They need a linear order on $I$, which `Fin n` has.
+````
 
-:::{div}
-:class: bw-lean-trail
+````{tab-item} Lean
+:sync: lean
 
-Lean · [`index_split`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer_product.lean#L107) · [`index_combine`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer_product.lean#L118) · [`index_split_combine_inverse`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer_product.lean#L141)
-:::
+- [`index_split`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer_product.lean#L107) {span .bw-lean-file}`Brouwer_product.lean`
+- [`index_combine`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer_product.lean#L118) {span .bw-lean-file}`Brouwer_product.lean`
+- [`index_split_combine_inverse`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer_product.lean#L141) {span .bw-lean-file}`Brouwer_product.lean`
+````
+`````
 
 ## The embedding
+
+`````{tab-set}
+````{tab-item} Mathematics
+:sync: math
 
 Give block $i$ the weight $w_i=n_i/N$ and set
 $$
 e(y)_{(i,j)}=w_i\,y_i(j).
 $$
 The coordinates are nonnegative and sum to $\sum_i w_i=1$, so $e(y)\in\Delta_N$. The block sums of $e(y)$ are exactly the weights $w_i$.
+````
 
-:::{div}
-:class: bw-lean-trail
+````{tab-item} Lean
+:sync: lean
 
-Lean · [`embed_from_product`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer_product.lean#L382) · [`embed_continuous`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer_product.lean#L636)
-:::
+- [`embed_from_product`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer_product.lean#L382) {span .bw-lean-file}`Brouwer_product.lean`
+- [`embed_continuous`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer_product.lean#L636) {span .bw-lean-file}`Brouwer_product.lean`
+````
+`````
 
 ## The retraction
 
 The obvious way back is to normalize each block: divide the block by its sum $s_i(x)$. This fails when a block of $x$ is entirely zero. The formalization first pushes $x$ toward the uniform point $u=(1/N,\dots,1/N)$, just enough to make every block sum positive, and only as much as needed so that points with the right block sums are not moved.
+
+`````{tab-set}
+````{tab-item} Mathematics
+:sync: math
 
 :::{prf:definition} Adaptive push
 :label: def-push
@@ -65,41 +84,14 @@ x'=(1-t)\,x+t\,u.
 $$
 The retraction is $p(x)_i(j)=x'_{(i,j)}/s_i(x')$.
 :::
+````
 
-The deficit $d$ measures how far the block sums fall short of the weights. The push size $t$ lies in $[0,1)$ and is zero exactly when $d$ is zero. The uniform point has block sums $w_i$, so
-$$
-s_i(x')=(1-t)\,s_i(x)+t\,w_i.
-$$
+````{tab-item} Lean
+:sync: lean
 
-:::{prf:lemma} The push makes every block positive
-:label: lem-push
-
-For every $x\in\Delta_N$ and every block $i$, $s_i(x')>0$.
-:::
-
-:::{div}
-:class: bw-proof
-
-{span .classic-runin}`Proof.` If $d(x)=0$ then $t=0$ and $s_i(x')=s_i(x)\ge w_i>0$. If $d(x)>0$ then $t>0$ and $s_i(x')\ge t\,w_i>0$.
-:::
-
-:::{prf:lemma} Retraction
-:label: lem-retract
-
-The map $p$ is continuous and $p(e(y))=y$ for every $y\in P$.
-:::
-
-:::{div}
-:class: bw-proof
-
-{span .classic-runin}`Proof.` Block sums, $\max$, sums and quotients by the positive number $1+d$ are continuous, and the final division is by $s_i(x')>0$. For $x=e(y)$ every block sum equals $w_i$, so $d=0$, $t=0$, $x'=x$, and dividing block $i$ by $w_i$ returns $y_i$.
-:::
-
-:::{div}
-:class: bw-lean-trail
-
-Lean · [`deficit`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer_product.lean#L247) · [`tPush`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer_product.lean#L251) · [`pushTowardsZ`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer_product.lean#L255) · [`blockSum_pushTowardsZ_pos`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer_product.lean#L540) · [`project_to_product`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer_product.lean#L302) · [`project_embed_id`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer_product.lean#L421) · [`project_continuous`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer_product.lean#L610)
-:::
+- [`deficit`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer_product.lean#L247) {span .bw-lean-file}`Brouwer_product.lean`
+- [`tPush`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer_product.lean#L251) {span .bw-lean-file}`Brouwer_product.lean`
+- [`pushTowardsZ`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer_product.lean#L255) {span .bw-lean-file}`Brouwer_product.lean`
 
 ```lean
 noncomputable def deficit (x : BigSimplex card) : ℝ :=
@@ -110,6 +102,63 @@ noncomputable def tPush (x : BigSimplex card) : ℝ :=
 ```
 
 In Lean, `card i` is $n_i$, `BigSimplex card` is $\Delta_N$, and `z_uniform` is $u$.
+````
+`````
+
+The deficit $d$ measures how far the block sums fall short of the weights. The push size $t$ lies in $[0,1)$ and is zero exactly when $d$ is zero. The uniform point has block sums $w_i$, so
+$$
+s_i(x')=(1-t)\,s_i(x)+t\,w_i.
+$$
+
+`````{tab-set}
+````{tab-item} Mathematics
+:sync: math
+
+:::{prf:lemma} The push makes every block positive
+:label: lem-push
+
+For every $x\in\Delta_N$ and every block $i$, $s_i(x')>0$.
+:::
+````
+
+````{tab-item} Lean
+:sync: lean
+
+- [`blockSum_pushTowardsZ_pos`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer_product.lean#L540) {span .bw-lean-file}`Brouwer_product.lean`
+````
+`````
+
+:::{div}
+:class: bw-proof
+
+{span .classic-runin}`Proof.` If $d(x)=0$ then $t=0$ and $s_i(x')=s_i(x)\ge w_i>0$. If $d(x)>0$ then $t>0$ and $s_i(x')\ge t\,w_i>0$.
+:::
+
+`````{tab-set}
+````{tab-item} Mathematics
+:sync: math
+
+:::{prf:lemma} Retraction
+:label: lem-retract
+
+The map $p$ is continuous and $p(e(y))=y$ for every $y\in P$.
+:::
+````
+
+````{tab-item} Lean
+:sync: lean
+
+- [`project_to_product`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer_product.lean#L302) {span .bw-lean-file}`Brouwer_product.lean`
+- [`project_embed_id`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer_product.lean#L421) {span .bw-lean-file}`Brouwer_product.lean`
+- [`project_continuous`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer_product.lean#L610) {span .bw-lean-file}`Brouwer_product.lean`
+````
+`````
+
+:::{div}
+:class: bw-proof
+
+{span .classic-runin}`Proof.` Block sums, $\max$, sums and quotients by the positive number $1+d$ are continuous, and the final division is by $s_i(x')>0$. For $x=e(y)$ every block sum equals $w_i$, so $d=0$, $t=0$, $x'=x$, and dividing block $i$ by $w_i$ returns $y_i$.
+:::
 
 {span .classic-runin}`A worked example.` Two blocks of sizes $2$ and $3$, so $N=5$ and $w=(2/5,3/5)$. Take $x=(0.7,\,0.3\mid0,\,0,\,0)$, whose second block is empty. Then $d=0.6$, $t=0.375$, and
 $$
@@ -123,19 +172,22 @@ The empty block becomes uniform. The other block moves from $(0.7,0.3)$ to $(0.6
 
 ## The theorem
 
+`````{tab-set}
+````{tab-item} Mathematics
+:sync: math
+
 :::{prf:theorem} Brouwer for products of simplices
 :label: thm-brouwer-product
 
 Every continuous self-map of a finite product of standard simplices has a fixed point.
 :::
+````
 
-The proof is the first section of this chapter with $X=\Delta_N$, $Y=P$, and {prf:ref}`thm-brouwer` for $\Delta_N$.
+````{tab-item} Lean
+:sync: lean
 
-:::{div}
-:class: bw-lean-trail
-
-Lean · [`Brouwer_Product`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer_product.lean#L664) · [`Brouwer.mixedGame`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Nash.lean#L264)
-:::
+- [`Brouwer_Product`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer_product.lean#L664) {span .bw-lean-file}`Brouwer_product.lean`
+- [`Brouwer.mixedGame`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Nash.lean#L264) {span .bw-lean-file}`Nash.lean`
 
 ```lean
 theorem Brouwer_Product
@@ -150,6 +202,10 @@ theorem Brouwer_Product
 ```
 
 `Brouwer_Product` works with blocks indexed by a linearly ordered type and simplices on `Fin (card i)`. Games have arbitrary finite types of players and strategies. `Brouwer.mixedGame` closes the gap: it numbers the players by `Fin n` and the strategies of each player by `Fin`, transports the map along these bijections, and transports the fixed point back.
+````
+`````
+
+The proof is the first section of this chapter with $X=\Delta_N$, $Y=P$, and {prf:ref}`thm-brouwer` for $\Delta_N$.
 
 ## Exercises
 

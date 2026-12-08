@@ -103,7 +103,7 @@ Build instructions, a dictionary from the mathematics to Lean names, and the axi
 
 ::::
 
-Each chapter ends with exercises. Their answers are folded under each question. The worked examples come from a short Python script that repeats the Lean construction on small grids. {span .bw-sources}`[Example script](https://github.com/math-xmum/Brouwer/blob/main/site/scripts/scarf_example.py)`
+Each statement has two tabs. **Mathematics** shows it as a mathematician would write it; **Lean** shows the declarations that check it, their source, and how the formal version differs. Choosing a tab switches every statement on the page. Each chapter ends with exercises. Their answers are folded under each question. The worked examples come from a short Python script that repeats the Lean construction on small grids. {span .bw-sources}`[Example script](https://github.com/math-xmum/Brouwer/blob/main/site/scripts/scarf_example.py)`
 
 :::{div}
 :class: bw-colophon

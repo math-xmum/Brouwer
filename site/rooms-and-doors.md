@@ -17,19 +17,22 @@ Fix a finite nonempty set $T$ and a finite set $I$. For every $i\in I$ fix a lin
 
 For a nonempty $\sigma\subseteq T$ write $\min_i\sigma$ for the least element of $\sigma$ in the order $<_i$.
 
+`````{tab-set}
+````{tab-item} Mathematics
+:sync: math
+
 :::{prf:definition} Dominant set
 :label: def-dominant
 
 Let $\sigma\subseteq T$ and $C\subseteq I$. The set $\sigma$ is **dominant** for $C$ if for every $y\in T$ there is $i\in C$ with $y\le_i x$ for all $x\in\sigma$.
 :::
+````
 
-Equivalently, no $y\in T$ lies strictly above $\min_i\sigma$ in every order $<_i$ with $i\in C$. No good beats the worst element of $\sigma$ for all the traders in $C$ at once. The empty set is dominant for $C$ exactly when $C$ is nonempty.
+````{tab-item} Lean
+:sync: lean
 
-:::{div}
-:class: bw-lean-trail
-
-Lean · [`IndexedLOrder`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Scarf.lean#L89) · [`IndexedLOrder.isDominant`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Scarf.lean#L108)
-:::
+- [`IndexedLOrder`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Scarf.lean#L89) {span .bw-lean-file}`Scarf.lean`
+- [`IndexedLOrder.isDominant`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Scarf.lean#L108) {span .bw-lean-file}`Scarf.lean`
 
 ```lean
 class IndexedLOrder (I T : Type*) where
@@ -39,6 +42,14 @@ def isDominant := ∀ y, ∃ i ∈ C, ∀ x ∈ σ, y ≤[i] x
 ```
 
 The notation `y ≤[i] x` is $y\le_i x$. The Lean definition is the first form of the definition above, with the quantifiers in the same order.
+````
+`````
+
+Equivalently, no $y\in T$ lies strictly above $\min_i\sigma$ in every order $<_i$ with $i\in C$. No good beats the worst element of $\sigma$ for all the traders in $C$ at once. The empty set is dominant for $C$ exactly when $C$ is nonempty.
+
+`````{tab-set}
+````{tab-item} Mathematics
+:sync: math
 
 :::{prf:lemma} Shape of a dominant set
 :label: lem-dominant
@@ -49,6 +60,16 @@ $$
 $$
 so $|\sigma|\le|C|$. Every subset of $\sigma$ is dominant for $C$, and $\sigma$ is dominant for every $D\supseteq C$.
 :::
+````
+
+````{tab-item} Lean
+:sync: lean
+
+- [`keylemma_of_dominant`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Scarf.lean#L138) {span .bw-lean-file}`Scarf.lean`
+- [`card_le_of_isDominant`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Scarf.lean#L159) {span .bw-lean-file}`Scarf.lean`
+- [`Dominant_of_subset`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Scarf.lean#L118) {span .bw-lean-file}`Scarf.lean`
+````
+`````
 
 :::{div}
 :class: bw-proof
@@ -56,13 +77,11 @@ so $|\sigma|\le|C|$. Every subset of $\sigma$ is dominant for $C$, and $\sigma$ 
 {span .classic-runin}`Proof.` Let $x\in\sigma$. Dominance applied to $y=x$ gives $i\in C$ with $x\le_i x'$ for every $x'\in\sigma$, so $x=\min_i\sigma$. Hence every element of $\sigma$ is one of the minima. For a subset $\tau\subseteq\sigma$, the index $i$ that works for $y$ and $\sigma$ also works for $y$ and $\tau$. Enlarging $C$ only offers more choices of $i$.
 :::
 
-:::{div}
-:class: bw-lean-trail
-
-Lean · [`keylemma_of_dominant`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Scarf.lean#L138) · [`card_le_of_isDominant`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Scarf.lean#L159) · [`Dominant_of_subset`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Scarf.lean#L118)
-:::
-
 ## Cells, rooms and doors
+
+`````{tab-set}
+````{tab-item} Mathematics
+:sync: math
 
 A **cell** is a pair $(\sigma,C)$ with $\sigma$ dominant for $C$. By the lemma, $|\sigma|\le|C|$. The two extreme cases get names.
 
@@ -75,12 +94,14 @@ A pair $(\tau,D)$ is a **door of** the cell $(\sigma,C)$ if it is obtained in on
 2. Add an index: $(\tau,D)=(\sigma,\,C+j)$ for some $j\notin C$.
 
 Both moves keep dominance, by the lemma. Both raise $|C|-|\sigma|$ by one, so a door of a cell is a door, and the cell is then a room. A room $(\sigma,C)$ has $|\sigma|$ doors of the first kind and $|I|-|C|$ of the second, so it has exactly $|I|$ doors. A door $(\tau,D)$ is an **outside door** if $\tau=\varnothing$, and an **internal door** otherwise.
+````
 
-:::{div}
-:class: bw-lean-trail
+````{tab-item} Lean
+:sync: lean
 
-Lean · [`isRoom`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Scarf.lean#L178) · [`isDoor`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Scarf.lean#L187) · [`isDoorof`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Scarf.lean#L192)
-:::
+- [`isRoom`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Scarf.lean#L178) {span .bw-lean-file}`Scarf.lean`
+- [`isDoor`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Scarf.lean#L187) {span .bw-lean-file}`Scarf.lean`
+- [`isDoorof`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Scarf.lean#L192) {span .bw-lean-file}`Scarf.lean`
 
 ```lean
 inductive isDoorof (τ : Finset T) (D : Finset I)
@@ -92,6 +113,8 @@ inductive isDoorof (τ : Finset T) (D : Finset I)
 ```
 
 The two constructors are the two moves, read from the door's side: the room is the door plus one good, or the door minus one index.
+````
+`````
 
 (six-points)=
 ## A six-point example
@@ -126,11 +149,24 @@ There are 13 rooms. A computer search over all pairs $(\sigma,C)$ finds them, an
 
 ## Outside doors
 
+`````{tab-set}
+````{tab-item} Mathematics
+:sync: math
+
 :::{prf:lemma} Outside doors
 :label: lem-outside
 
 For every $i\in I$, the pair $(\varnothing,\{i\})$ is an outside door, and every outside door has this form. It is a door of exactly one room, namely $(\{t_i\},\{i\})$, where $t_i$ is the greatest element of $T$ for $<_i$.
 :::
+````
+
+````{tab-item} Lean
+:sync: lean
+
+- [`outsidedoor_singleton`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Scarf.lean#L248) {span .bw-lean-file}`Scarf.lean`
+- [`exists_filter_isOutsideDoor_eq_singleton`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Scarf.lean#L1793) {span .bw-lean-file}`Scarf.lean`
+````
+`````
 
 :::{div}
 :class: bw-proof
@@ -138,21 +174,31 @@ For every $i\in I$, the pair $(\varnothing,\{i\})$ is an outside door, and every
 {span .classic-runin}`Proof.` The empty set is dominant for any nonempty $C$, and a door with $\tau=\varnothing$ has $|D|=1$. A room having $(\varnothing,\{i\})$ as a door is either $(\varnothing,\{i\}-i)$, which is not a cell because the index set is empty, or $(\{x\},\{i\})$. The set $\{x\}$ is dominant for $\{i\}$ exactly when no $y$ satisfies $x<_i y$, that is, when $x=t_i$.
 :::
 
-:::{div}
-:class: bw-lean-trail
-
-Lean · [`outsidedoor_singleton`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Scarf.lean#L248) · [`exists_filter_isOutsideDoor_eq_singleton`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Scarf.lean#L1793)
-:::
-
 ## Internal doors
 
 This lemma carries the combinatorial weight of the whole development. Its Lean proof is the longest single argument in `Scarf.lean`.
+
+`````{tab-set}
+````{tab-item} Mathematics
+:sync: math
 
 :::{prf:lemma} Internal doors
 :label: lem-internal
 
 An internal door is a door of exactly two rooms.
 :::
+````
+
+````{tab-item} Lean
+:sync: lean
+
+- [`internal_door_two_rooms`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Scarf.lean#L951) {span .bw-lean-file}`Scarf.lean`
+- [`isDominant_erase_iff_M_set_empty`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Scarf.lean#L308) {span .bw-lean-file}`Scarf.lean`
+- [`isDominant_insert_iff_maximal_in_M_set`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Scarf.lean#L411) {span .bw-lean-file}`Scarf.lean`
+
+The Lean proof follows this outline. `M_set` is $M_i$, `m_element` is $m_i$, and four lemmas `incident_room_eq_of_…` treat the four cases of empty or nonempty $M_a$ and $M_b$.
+````
+`````
 
 :::{div}
 :class: bw-proof
@@ -170,14 +216,6 @@ $$
 
 {span .classic-runin}`Counting.` Each of $a$ and $b$ contributes exactly one room: $(\tau,D-i)$ when $M_i$ is empty, and $(\tau+m_i,D)$ otherwise. The two rooms differ. A point of $M_a\cap M_b$ would beat $\tau$ in every order of $D$, so the two sets are disjoint and $m_a\ne m_b$.
 :::
-
-:::{div}
-:class: bw-lean-trail
-
-Lean · [`internal_door_two_rooms`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Scarf.lean#L951) · [`isDominant_erase_iff_M_set_empty`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Scarf.lean#L308) · [`isDominant_insert_iff_maximal_in_M_set`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Scarf.lean#L411)
-:::
-
-The Lean proof follows this outline. `M_set` is $M_i$, `m_element` is $m_i$, and four lemmas `incident_room_eq_of_…` treat the four cases of empty or nonempty $M_a$ and $M_b$.
 
 {span .classic-runin}`In the example.` Take the door $(\{110\},\{2,3\})$. Both $\min_2$ and $\min_3$ equal $110$, so $\{a,b\}=\{2,3\}$. The set $M_2$ is the set of points above $110$ in $<_3$, namely $\{200,011,101,002\}$. Its greatest element for $<_2$ is $011$. The set $M_3$ is the set of points above $110$ in $<_2$, namely $\{020\}$. The two rooms are $(\{011,110\},\{2,3\})$ and $(\{020,110\},\{2,3\})$, both in the table above.
 

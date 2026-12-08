@@ -13,13 +13,19 @@ Nash's theorem says that every finite game has an equilibrium in mixed strategie
 
 ## Games
 
+`````{tab-set}
+````{tab-item} Mathematics
+:sync: math
+
 A game has a set $I$ of players, for each player $i$ a set $S_i$ of pure strategies, and payoff functions $g_i:\prod_jS_j\to\mathbb R$. A **finite game** has finitely many players, at least one, and finitely many strategies for each, at least one.
+````
 
-:::{div}
-:class: bw-lean-trail
+````{tab-item} Lean
+:sync: lean
 
-Lean · [`Game`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Nash.lean#L15) · [`FinGame`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Nash.lean#L44) · [`Game.NashEquilibrium`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Nash.lean#L32)
-:::
+- [`Game`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Nash.lean#L15) {span .bw-lean-file}`Nash.lean`
+- [`FinGame`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Nash.lean#L44) {span .bw-lean-file}`Nash.lean`
+- [`Game.NashEquilibrium`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Nash.lean#L32) {span .bw-lean-file}`Nash.lean`
 
 ```lean
 structure Game where
@@ -33,20 +39,51 @@ structure FinGame extends Game where
   FinI : Fintype I
   FinSS : ∀ i : I, Fintype (SS i)
 ```
+````
+`````
 
 ## Mixed strategies
+
+`````{tab-set}
+````{tab-item} Mathematics
+:sync: math
 
 A **mixed strategy** of player $i$ is a point $\sigma_i\in\Delta(S_i)$, a probability distribution on $S_i$. A profile $\sigma=(\sigma_i)_i$ lies in the product $\prod_i\Delta(S_i)$ of [Chapter 4](./products.md). Players randomize independently, so the expected payoff is
 $$
 u_i(\sigma)=\sum_{s\in\prod_jS_j}\Bigl(\prod_j\sigma_j(s_j)\Bigr)\,g_i(s).
 $$
 Write $(\tau,\sigma_{-i})$ for the profile $\sigma$ with player $i$'s strategy replaced by $\tau$, and $(a,\sigma_{-i})$ when $\tau$ is the pure strategy $a$.
+````
+
+````{tab-item} Lean
+:sync: lean
+
+- [`FinGame.mixed_g`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Nash.lean#L61) {span .bw-lean-file}`Nash.lean`
+
+```lean
+def mixed_g (i : G.I) (m : Π i, S (G.SS i)) : ℝ :=
+  ∑ s : (Π j, G.SS j), (∏ j, m j (s j)) * (G.g i s)
+```
+````
+`````
+
+`````{tab-set}
+````{tab-item} Mathematics
+:sync: math
 
 :::{prf:lemma} Linearity in one player
 :label: lem-linear
 
 $u_i(\tau,\sigma_{-i})=\sum_{a\in S_i}\tau(a)\,u_i(a,\sigma_{-i})$.
 :::
+````
+
+````{tab-item} Lean
+:sync: lean
+
+- [`FinGame.mixed_g_linear`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Nash.lean#L63) {span .bw-lean-file}`Nash.lean`
+````
+`````
 
 :::{div}
 :class: bw-proof
@@ -54,30 +91,37 @@ $u_i(\tau,\sigma_{-i})=\sum_{a\in S_i}\tau(a)\,u_i(a,\sigma_{-i})$.
 {span .classic-runin}`Proof.` In the defining sum, the factor $\tau(s_i)$ is the only one that depends on player $i$. Group the terms by the value of $s_i$.
 :::
 
+`````{tab-set}
+````{tab-item} Mathematics
+:sync: math
+
 :::{prf:definition} Mixed Nash equilibrium
 :label: def-mixed-nash
 
 A profile $\sigma$ is a **mixed Nash equilibrium** if $u_i(\sigma)\ge u_i(\tau,\sigma_{-i})$ for every player $i$ and every $\tau\in\Delta(S_i)$.
 :::
+````
 
-:::{div}
-:class: bw-lean-trail
+````{tab-item} Lean
+:sync: lean
 
-Lean · [`FinGame.mixed_g`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Nash.lean#L61) · [`FinGame.mixed_g_linear`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Nash.lean#L63) · [`FinGame.mixedNashEquilibrium`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Nash.lean#L161)
-:::
+- [`FinGame.mixedNashEquilibrium`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Nash.lean#L161) {span .bw-lean-file}`Nash.lean`
 
 ```lean
-def mixed_g (i : G.I) (m : Π i, S (G.SS i)) : ℝ :=
-  ∑ s : (Π j, G.SS j), (∏ j, m j (s j)) * (G.g i s)
-
 def mixedNashEquilibrium {G : FinGame} (x : G.mixedS) :=
   ∀ (i : G.I), ∀ (y : S (G.SS i)),
     G.mixed_g i x ≥ G.mixed_g i (update x i y)
 ```
 
 `Function.update x i y` is the profile $(y,x_{-i})$, and `stdSimplex.pure a` is the pure strategy $a$ as a point of the simplex.
+````
+`````
 
 ## Nash's map
+
+`````{tab-set}
+````{tab-item} Mathematics
+:sync: math
 
 For a profile $\sigma$, player $i$ and strategy $a\in S_i$, the **gain** of switching to $a$ is
 $$
@@ -88,12 +132,14 @@ $$
 N(\sigma)_i(a)=\frac{\sigma_i(a)+\varphi_i(a)}{1+\sum_{b\in S_i}\varphi_i(b)}.
 $$
 The numerators are nonnegative and sum to the denominator, so $N(\sigma)_i\in\Delta(S_i)$. The denominator is at least $1$. Each piece is continuous in $\sigma$, so $N$ is continuous, and by [Chapter 4](./products.md) it has a fixed point.
+````
 
-:::{div}
-:class: bw-lean-trail
+````{tab-item} Lean
+:sync: lean
 
-Lean · [`g_function`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Nash.lean#L373) · [`nash_map`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Nash.lean#L409) · [`nash_map_cont`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Nash.lean#L470)
-:::
+- [`g_function`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Nash.lean#L373) {span .bw-lean-file}`Nash.lean`
+- [`nash_map`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Nash.lean#L409) {span .bw-lean-file}`Nash.lean`
+- [`nash_map_cont`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Nash.lean#L470) {span .bw-lean-file}`Nash.lean`
 
 ```lean
 noncomputable abbrev g_function
@@ -103,14 +149,35 @@ noncomputable abbrev g_function
 ```
 
 Here `g_function i σ a` is the numerator $\sigma_i(a)+\varphi_i(a)$. Lean divides it by the sum of the numerators over $S_i$, which equals $1+\sum_b\varphi_i(b)$.
+````
+`````
 
 ## Fixed points are equilibria
+
+`````{tab-set}
+````{tab-item} Mathematics
+:sync: math
 
 :::{prf:theorem} Nash
 :label: thm-nash
 
 Every finite game has a mixed Nash equilibrium.
 :::
+````
+
+````{tab-item} Lean
+:sync: lean
+
+- [`ExistsNashEq`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Nash.lean#L488) {span .bw-lean-file}`Nash.lean`
+- [`stdSimplex.wsum_magic_ineq`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Simplex.lean#L84) {span .bw-lean-file}`Simplex.lean`
+
+```lean
+theorem ExistsNashEq : ∃ σ : G.mixedS, mixedNashEquilibrium σ := by
+  obtain ⟨σ, hs⟩ := Brouwer.mixedGame (nash_map G) (nash_map_cont G)
+  ...
+```
+````
+`````
 
 :::{div}
 :class: bw-proof
@@ -123,18 +190,6 @@ Every finite game has a mixed Nash equilibrium.
 :::
 
 The step about averages is `stdSimplex.wsum_magic_ineq` in `Simplex.lean`: if a weighted sum $\sum_a\sigma(a)f(a)$ equals $c$, some $a$ has $\sigma(a)>0$ and $f(a)\le c$.
-
-:::{div}
-:class: bw-lean-trail
-
-Lean · [`ExistsNashEq`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Nash.lean#L488) · [`stdSimplex.wsum_magic_ineq`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Simplex.lean#L84)
-:::
-
-```lean
-theorem ExistsNashEq : ∃ σ : G.mixedS, mixedNashEquilibrium σ := by
-  obtain ⟨σ, hs⟩ := Brouwer.mixedGame (nash_map G) (nash_map_cont G)
-  ...
-```
 
 ## A worked example
 
