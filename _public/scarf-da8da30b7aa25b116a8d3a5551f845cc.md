@@ -178,7 +178,7 @@ The walk never revisits a room or a door, because each has at most two unlocked 
 :alt: A triangle of 45 grid points marked by color. Numbers 1 to 6 mark rooms along the bottom edge from the left corner toward the middle, then a triangle just above the edge, which is the colorful room.
 :width: 460px
 
-{span .classic-runin}`Figure 3.` The walk of type 1 on the grid of spacing $1/8$. Rooms 1 to 5 lie on the bottom edge, and color 3 first appears in room 5. Room 6 is colorful.
+{span .classic-runin}`Figure 6.` The walk of type 1 on the grid of spacing $1/8$. Rooms 1 to 5 lie on the bottom edge, and color 3 first appears in room 5. Room 6 is colorful.
 :::
 
 On the grid of spacing $1/8$ there are three colorful rooms, A, B and C in [Figure 1](./index.md). The walks of types 1 and 2 end in A. The remaining two colorful rooms, B and C, are joined to each other by a path of nearly colorful rooms of type 1, and again by one of type 2. The walk of type 3 ends in C instead, and then A and B are paired. The total is odd, as the theorem predicts. [Chapter 6](./paths.md) proves that this pairing always happens.

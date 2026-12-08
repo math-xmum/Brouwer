@@ -65,6 +65,15 @@ The coordinates are nonnegative and sum to $\sum_i w_i=1$, so $e(y)\in\Delta_N$.
 ````
 `````
 
+{span .classic-runin}`Two blocks of size two.` Here $N=4$, the large simplex is a tetrahedron, and each block is one of two opposite edges. The product $P$ is a square. Both weights are $1/2$, so $e(P)$ is the set of points whose two block sums equal $1/2$, the middle section of the tetrahedron.
+
+:::{figure} assets/square-in-tetrahedron.svg
+:alt: A tetrahedron with vertices labeled (1,1), (1,2), (2,1) and (2,2). The edge from (1,1) to (1,2) is drawn heavy and labeled block 1, and the opposite edge from (2,1) to (2,2) is heavy and labeled block 2. A shaded square, labeled e(P), has its corners at the midpoints of the four remaining edges. Its sides are labeled y1 and y2, and its center is labeled u.
+:width: 480px
+
+{span .classic-runin}`Figure 8.` Blocks of sizes $2$ and $2$. The square $e(P)$ has its corners at the midpoints of the four edges that join the two blocks. Moving along one side changes $y_1$, and along the other $y_2$. The uniform point $u$ is its center.
+:::
+
 ## The retraction
 
 The obvious way back is to normalize each block: divide the block by its sum $s_i(x)$. This fails when a block of $x$ is entirely zero. The formalization first pushes $x$ toward the uniform point $u=(1/N,\dots,1/N)$, just enough to make every block sum positive, and only as much as needed so that points with the right block sums are not moved.
@@ -169,6 +178,15 @@ $$
 p(x)=\bigl((0.661,\ 0.339),\ (1/3,\ 1/3,\ 1/3)\bigr).
 $$
 The empty block becomes uniform. The other block moves from $(0.7,0.3)$ to $(0.661,0.339)$: the push pulls it slightly toward uniform. On the embedded copy of $P$ there is no push and nothing moves.
+
+{span .classic-runin}`A picture.` With blocks of sizes $2$ and $1$ the large simplex is a triangle and $e(P)$ is a segment across it, at one third of the height. The push moves $x$ along the line toward $u$. The second block has a single coordinate, so dividing by the block sums projects $x'$ from the vertex of that block onto the segment.
+
+:::{figure} assets/retraction-triangle.svg
+:alt: A triangle with bottom vertices (1,1) and (1,2), labeled block 1, and top vertex (2,1), labeled block 2. A heavy horizontal segment labeled e(P) crosses it at one third of the height, with the point u at its middle. Eleven thin lines run from the bottom edge up through the segment to the two slanted sides, bending where they cross the segment. A point x on the left side near the top is joined by an arrow to a point x prime, a short way toward u, and a second arrow runs from x prime down to the segment.
+:width: 480px
+
+{span .classic-runin}`Figure 9.` Blocks of sizes $2$ and $1$. The heavy segment is $e(P)$. Each thin line is the set of points that $e\circ p$ sends to one point of the segment, and it bends where it crosses the segment. The point $x=(0.15,\,0\mid0.85)$ is pushed toward $u$ to $x'$, and $x'$ is then projected from the top vertex.
+:::
 
 ## The theorem
 

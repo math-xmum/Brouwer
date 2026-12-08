@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 490" role="img" font-family="'Source Serif 4', Georgia, 'Times New Roman', serif">
+  <title>The retraction for blocks of sizes 2 and 1. The large simplex is a triangle, the product is a segment across it, and each thin line is sent to one point of the segment.</title>
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.8 L9.5,5 L0,9.2 z" fill="#8a3324"/></marker></defs>
+  <polygon points="70.0,437.1 510.0,437.1 290.0,56.0" fill="none" stroke="#8e928c" stroke-width="1.4" stroke-linejoin="round"/>
+  <polyline points="436.7,310.0 436.7,310.0 436.7,310.0" fill="none" stroke="#8e928c" stroke-width="1" stroke-opacity="0.75" stroke-linejoin="round"/>
+  <polyline points="505.1,437.1 407.3,310.0 396.7,240.8" fill="none" stroke="#8e928c" stroke-width="1" stroke-opacity="0.75" stroke-linejoin="round"/>
+  <polyline points="451.3,437.1 378.0,310.0 363.3,183.0" fill="none" stroke="#8e928c" stroke-width="1" stroke-opacity="0.75" stroke-linejoin="round"/>
+  <polyline points="397.6,437.1 348.7,310.0 335.1,134.2" fill="none" stroke="#8e928c" stroke-width="1" stroke-opacity="0.75" stroke-linejoin="round"/>
+  <polyline points="343.8,437.1 319.3,310.0 311.0,92.3" fill="none" stroke="#8e928c" stroke-width="1" stroke-opacity="0.75" stroke-linejoin="round"/>
+  <polyline points="290.0,437.1 290.0,310.0 290.0,56.0" fill="none" stroke="#8e928c" stroke-width="1" stroke-opacity="0.75" stroke-linejoin="round"/>
+  <polyline points="236.2,437.1 260.7,310.0 269.0,92.3" fill="none" stroke="#8e928c" stroke-width="1" stroke-opacity="0.75" stroke-linejoin="round"/>
+  <polyline points="182.4,437.1 231.3,310.0 244.9,134.2" fill="none" stroke="#8e928c" stroke-width="1" stroke-opacity="0.75" stroke-linejoin="round"/>
+  <polyline points="128.7,437.1 202.0,310.0 216.7,183.0" fill="none" stroke="#8e928c" stroke-width="1" stroke-opacity="0.75" stroke-linejoin="round"/>
+  <polyline points="74.9,437.1 172.7,310.0 183.3,240.8" fill="none" stroke="#8e928c" stroke-width="1" stroke-opacity="0.75" stroke-linejoin="round"/>
+  <polyline points="143.3,310.0 143.3,310.0 143.3,310.0" fill="none" stroke="#8e928c" stroke-width="1" stroke-opacity="0.75" stroke-linejoin="round"/>
+  <line x1="143.3" y1="310.0" x2="436.7" y2="310.0" stroke="#1c6156" stroke-width="3.6" stroke-linecap="round"/>
+  <line x1="268.2" y1="180.2" x2="290.0" y2="310.0" stroke="#8a3324" stroke-width="1.2" stroke-dasharray="2 5" stroke-opacity="0.7"/>
+  <line x1="257.0" y1="113.2" x2="268.2" y2="180.2" stroke="#8a3324" stroke-width="1.8" marker-end="url(#ar)"/>
+  <line x1="268.2" y1="180.2" x2="245.5" y2="310.0" stroke="#8a3324" stroke-width="1.8" marker-end="url(#ar)"/>
+  <circle cx="257.0" cy="113.2" r="5" fill="#8a3324"/>
+  <circle cx="268.2" cy="180.2" r="4" fill="#8a3324"/>
+  <circle cx="290.0" cy="310.0" r="5" fill="#1f2826"/>
+  <text x="245.0" y="117.2" text-anchor="end" font-size="20" font-style="italic" fill="#8a3324" paint-order="stroke" stroke="#fff" stroke-width="5" stroke-linejoin="round">x</text>
+  <text x="272.2" y="168.2" text-anchor="start" font-size="20" font-style="italic" fill="#8a3324" paint-order="stroke" stroke="#fff" stroke-width="5" stroke-linejoin="round">x′</text>
+  <text x="239.5" y="336.0" text-anchor="middle" font-size="20" font-style="italic" fill="#8a3324" paint-order="stroke" stroke="#fff" stroke-width="5" stroke-linejoin="round">e(p(x))</text>
+  <text x="298.0" y="300.0" text-anchor="start" font-size="20" font-style="italic" fill="#1f2826" paint-order="stroke" stroke="#fff" stroke-width="5" stroke-linejoin="round">u</text>
+  <text x="450.7" y="316.0" text-anchor="start" font-size="20" font-style="italic" fill="#1c6156" paint-order="stroke" stroke="#fff" stroke-width="5" stroke-linejoin="round">e(P)</text>
+  <text x="62.0" y="463.1" text-anchor="middle" font-size="17" font-style="normal" fill="#1f2826" paint-order="stroke" stroke="#fff" stroke-width="5" stroke-linejoin="round">(1,1)</text>
+  <text x="518.0" y="463.1" text-anchor="middle" font-size="17" font-style="normal" fill="#1f2826" paint-order="stroke" stroke="#fff" stroke-width="5" stroke-linejoin="round">(1,2)</text>
+  <text x="304.0" y="58.0" text-anchor="start" font-size="17" font-style="normal" fill="#1f2826" paint-order="stroke" stroke="#fff" stroke-width="5" stroke-linejoin="round">(2,1)</text>
+  <text x="290.0" y="481.1" text-anchor="middle" font-size="16" font-style="italic" fill="#8e928c" paint-order="stroke" stroke="#fff" stroke-width="5" stroke-linejoin="round">block 1</text>
+  <text x="276.0" y="58.0" text-anchor="end" font-size="16" font-style="italic" fill="#8e928c" paint-order="stroke" stroke="#fff" stroke-width="5" stroke-linejoin="round">block 2</text>
+</svg>

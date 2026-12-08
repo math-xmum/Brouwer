@@ -192,7 +192,7 @@ The proof gives the constant $n$ in place of $2(n+1)$ and $n+1$. The Lean statem
 :alt: Three triangles for grids of spacing 1/4, 1/16 and 1/64. In each, a small outlined triangle marks a colorful room, and a cross marks the fixed point. The room shrinks and approaches the cross as the grid gets finer.
 :class: bw-wide
 
-{span .classic-runin}`Figure 4.` The colorful room reached by the walk of type 1, on grids of spacing $1/4$, $1/16$ and $1/64$. The cross is the fixed point $z$. The color regions are visible on the finest grid: each meets the others near $z$.
+{span .classic-runin}`Figure 7.` The colorful room reached by the walk of type 1, on grids of spacing $1/4$, $1/16$ and $1/64$. The cross is the fixed point $z$. The color regions are visible on the finest grid: each meets the others near $z$.
 :::
 
 `````{tab-set}
