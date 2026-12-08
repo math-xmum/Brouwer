@@ -1212,3 +1212,200 @@ main .article :is(td, th, li, figcaption, .bw-lean-trail) code {
   color: inherit;
   font-size: 0.9em;
 }
+
+
+/* ------------------------------------------------------------------
+   Breathing room. The theme zeroes the top margin of every block in the
+   article grid (with !important), so space above a block comes from its
+   own padding or from the margin below the block before it.
+   ------------------------------------------------------------------ */
+
+/* Ragged-right text: justified lines in this narrow column opened wide
+   word gaps and broke many words at the line end. */
+main .article > p,
+main .article > ul > li,
+main .classic-result > p,
+main .article p:has(> .classic-runin) {
+  text-align: start;
+  hyphens: manual;
+}
+
+main .article > :is(p, ul, ol) {
+  margin-bottom: 1.35rem;
+}
+
+main .article p {
+  text-wrap: pretty;
+}
+
+main .article > h2 {
+  padding-top: 2.75rem;
+  margin-bottom: 1.6rem;
+}
+
+main .article > h3 {
+  padding-top: 0.9rem;
+  margin-bottom: 0.7rem;
+}
+
+/* Statements: a tinted panel with a rule on the left, like the Lean
+   blocks, so the text no longer runs into the panel's edges. */
+main .article aside.myst-proof {
+  margin-block: 0 2rem;
+  border: 0;
+  border-inline-start: 2px solid var(--bw-proved-rule);
+  background: var(--bw-paper);
+  box-shadow: none;
+}
+
+main .article aside.myst-proof .myst-proof-header {
+  padding: 0.85rem 1.25rem 0;
+  border: 0;
+}
+
+main .article aside.myst-proof .myst-proof-title {
+  margin: 0;
+}
+
+main .article aside.myst-proof .myst-proof-body {
+  padding: 0.35rem 1.25rem 0.9rem;
+}
+
+main .article aside.myst-proof .myst-proof-body > p {
+  margin: 0 0 0.6rem;
+}
+
+main .article aside.myst-proof .myst-proof-body > p:last-child {
+  margin-bottom: 0;
+}
+
+main .bw-proof {
+  margin-block: 0 2rem;
+}
+
+main .bw-proof > p {
+  margin-block: 0 0.9rem;
+}
+
+main .bw-lean-trail {
+  margin: -0.9rem 0 1.25rem;
+}
+
+main .article .myst-code {
+  margin-bottom: 2rem;
+}
+
+main .myst-admonition {
+  margin-block: 0 2rem;
+}
+
+main details.myst-dropdown {
+  margin-block: 0 1.5rem;
+}
+
+main .article > ol > li {
+  margin-bottom: 0.9rem;
+}
+
+main .article figure {
+  margin-bottom: 2.25rem;
+}
+
+/* Home page. */
+main .bw-home {
+  row-gap: 2.25rem;
+  margin-bottom: 1rem;
+}
+
+main .bw-home-lead > p {
+  margin-bottom: 1.4rem;
+}
+
+main .bw-home-lead > p:first-child {
+  margin-bottom: 0.9rem;
+}
+
+main .bw-actions {
+  margin-top: 1.75rem;
+}
+
+main .bw-actions p {
+  gap: 0.9rem 1.75rem;
+}
+
+main .bw-actions p a,
+main .bw-actions p > :first-child a {
+  margin-inline-end: 0;
+}
+
+main .bw-home-current {
+  padding-block: 1.5rem 1.6rem;
+}
+
+main .bw-home-current > p {
+  margin-bottom: 0.9rem;
+}
+
+main .bw-home-current > p:last-child {
+  column-gap: 1.75rem;
+  row-gap: 0.6rem;
+}
+
+main .bw-milestones {
+  margin-bottom: 1.75rem;
+}
+
+main .bw-milestones li {
+  padding-block: 1.1rem;
+}
+
+main .bw-milestones li:first-child {
+  padding-top: 0;
+}
+
+main .bw-reading-links {
+  gap: 2.25rem 2rem;
+  margin-bottom: 2.5rem;
+}
+
+main .bw-reading-links .myst-card {
+  padding: 1.1rem 0 0;
+}
+
+main .bw-reading-links .myst-card :is(.myst-card-header, .myst-card-body) {
+  padding-inline: 0;
+}
+
+main .bw-reading-links p {
+  margin-top: 0.5rem;
+  max-width: 36ch;
+}
+
+/* Seven entries in three columns leave one alone: let the last span
+   the row, as a closing entry rather than a stray card. */
+main .bw-reading-links > :last-child {
+  grid-column: 1 / -1;
+}
+
+main .bw-reading-links > :last-child p {
+  max-width: 60ch;
+}
+
+main .bw-colophon {
+  margin-top: 4rem;
+  padding-top: 1.5rem;
+}
+
+main .bw-colophon p + p {
+  margin-top: 0.6rem;
+}
+
+@media (max-width: 47.999rem) {
+  main .article aside.myst-proof .myst-proof-header {
+    padding-inline: 0.9rem;
+  }
+
+  main .article aside.myst-proof .myst-proof-body {
+    padding-inline: 0.9rem;
+  }
+}
