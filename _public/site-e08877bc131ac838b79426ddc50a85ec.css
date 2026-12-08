@@ -1,0 +1,1212 @@
+@import url("https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..600&family=Source+Sans+3:wght@400;500;600;700&display=swap");
+
+html {
+  --bw-ink: #172b2a;
+  --bw-muted: #4a5b59;
+  --bw-rule: #cbd6ce;
+  --bw-accent: #1c6156;
+  --bw-action-bg: #1c6156;
+  --bw-action-ink: #fff;
+  --bw-paper: #f5f1e8;
+  --bw-open-bg: #fbf4e9;
+  --bw-open-ink: #713d16;
+  --bw-open-rule: #b58556;
+  --bw-proved-bg: #edf6f0;
+  --bw-proved-ink: #245144;
+  --bw-proved-rule: #679985;
+  --bw-current-bg: #fbe8e1;
+  --bw-current-ink: #63241a;
+  --bw-current-rule: #ae4836;
+}
+
+.dark {
+  --bw-ink: #edf5ef;
+  --bw-muted: #bacbc5;
+  --bw-rule: #455953;
+  --bw-accent: #a1d8c8;
+  --bw-action-bg: #a1d8c8;
+  --bw-action-ink: #183a31;
+  --bw-paper: #252f2b;
+  --bw-open-bg: #30261c;
+  --bw-open-ink: #f3cea4;
+  --bw-open-rule: #a87e53;
+  --bw-proved-bg: #20362a;
+  --bw-proved-ink: #d6efdd;
+  --bw-proved-rule: #76a787;
+  --bw-current-bg: #442822;
+  --bw-current-ink: #ffddd3;
+  --bw-current-rule: #e38b75;
+}
+
+body {
+  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+}
+
+main {
+  min-width: 0;
+  --myst-color-link: var(--bw-accent);
+}
+
+/* The theme styles prose through `.article :where(...)`, so these rules
+   carry the class as well to take effect. */
+main .article {
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+main .article :is(h1, h2) {
+  color: var(--bw-ink);
+  font-family: "Source Serif 4", Georgia, serif;
+  font-weight: 400;
+  font-optical-sizing: auto;
+  text-wrap: balance;
+}
+
+main .article h1 {
+  margin-bottom: 0;
+  font-size: clamp(2.1rem, 5vw, 2.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+main .article h2 {
+  margin-top: 2.2em;
+  margin-bottom: 0.55em;
+  border-top: 1px solid var(--bw-rule);
+  padding-top: 0.6em;
+  font-size: clamp(1.5rem, 3.4vw, 1.85rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+main .article h3 {
+  margin-top: 1.9em;
+  color: var(--bw-ink);
+  font-size: 1.2em;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+main .article :is(p, li, td, figcaption) a {
+  color: var(--bw-accent);
+  text-underline-offset: 0.18em;
+}
+
+/* Status labels: one chip for every "open / proved / kind of result" tag. */
+main .bw-status {
+  --status-ink: var(--bw-muted);
+  --status-rule: var(--bw-rule);
+  --status-bg: transparent;
+  display: inline-block;
+  margin-inline-end: 0.35em;
+  padding: 0.2em 0.6em;
+  border: 1px solid var(--status-rule);
+  border-radius: 0.25rem;
+  background: var(--status-bg);
+  color: var(--status-ink);
+  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  line-height: 1.35;
+  text-transform: uppercase;
+  vertical-align: 0.12em;
+}
+
+main .bw-status.status-open {
+  --status-ink: var(--bw-open-ink);
+  --status-rule: var(--bw-open-rule);
+  --status-bg: var(--bw-open-bg);
+}
+
+main .bw-status.status-current {
+  --status-ink: var(--bw-current-ink);
+  --status-rule: var(--bw-current-rule);
+  --status-bg: var(--bw-current-bg);
+}
+
+main .bw-status.status-proved {
+  --status-ink: var(--bw-proved-ink);
+  --status-rule: var(--bw-proved-rule);
+  --status-bg: var(--bw-proved-bg);
+}
+
+main p > .bw-status:first-child {
+  display: block;
+  width: fit-content;
+  margin: 0 0 0.4rem;
+}
+
+main :is(h2, h3) .bw-status {
+  margin-inline-start: 0.3em;
+  vertical-align: 0.2em;
+}
+
+/* Source trails: the links that close a paragraph sit on their own line. */
+main .bw-sources {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--bw-muted);
+  font-size: 0.875em;
+  line-height: 1.5;
+}
+
+main p > .bw-status:first-child + .bw-sources {
+  margin-top: 0;
+}
+
+main a:focus-visible {
+  outline: 2px solid var(--bw-accent);
+  outline-offset: 3px;
+}
+
+main figure img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--bw-rule);
+  border-radius: 0.25rem;
+}
+
+main figure figcaption {
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+main article:has(> .bw-home) > div:has(.myst-outline-section) {
+  display: none;
+}
+
+main .bw-home {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 1.4rem;
+}
+
+main .bw-home {
+  margin-bottom: 2.75rem;
+}
+
+main .bw-home > *,
+main .roadmap-lane {
+  min-width: 0;
+}
+
+main .bw-home-lead > p {
+  margin: 0 0 1rem;
+  max-width: 57ch;
+  font-size: clamp(1.0625rem, 2.5vw, 1.25rem);
+  line-height: 1.45;
+}
+
+main .bw-home-lead > p:first-child {
+  color: var(--bw-accent);
+  font-size: 0.875rem;
+  letter-spacing: 0.065em;
+  text-transform: uppercase;
+}
+
+main .bw-home-current {
+  padding: 0.9rem 1.1rem 0.45rem;
+  border-inline-start: 3px solid var(--bw-open-rule);
+  background: var(--bw-open-bg);
+}
+
+/* A second kicker, matching the one above the question, so the page title
+   stays the only display heading in the opening. */
+main .article .bw-home-current h2 {
+  margin: 0 0 0.4rem;
+  padding: 0;
+  border: 0;
+  color: var(--bw-open-ink);
+  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.065em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+main .bw-home-current > p {
+  margin: 0 0 0.5rem;
+}
+
+main .bw-home-current > p:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.9rem;
+  margin: 0;
+}
+
+main .bw-home-current > p:last-child a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  color: var(--bw-open-ink);
+  font-weight: 700;
+}
+
+main .bw-home figure {
+  margin: 0;
+  padding: 0.85rem;
+  border: 1px solid var(--bw-rule);
+  border-radius: 0.4rem;
+  background: var(--bw-paper);
+}
+
+main .bw-home figure img {
+  display: block;
+  width: 100%;
+  border: 0;
+}
+
+main .bw-home figure figcaption {
+  margin: 0.6rem 0 0;
+  color: var(--bw-muted);
+}
+
+main .bw-actions p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 0;
+}
+
+main .bw-actions p a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--bw-accent);
+  border-radius: 0.3rem;
+  color: var(--bw-accent);
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+main .bw-actions p > :first-child a {
+  background: var(--bw-action-bg);
+  color: var(--bw-action-ink);
+}
+
+main .bw-actions p a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+main .bw-reading-links {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 0.75rem;
+}
+
+main .bw-reading-links .myst-card {
+  display: block;
+  height: 100%;
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border-block-start: 2px solid var(--bw-accent);
+  color: var(--bw-ink);
+  text-decoration: none;
+}
+
+main .bw-reading-links .myst-card-title {
+  padding: 0;
+  color: var(--bw-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+main .bw-reading-links p {
+  margin: 0.35rem 0 0;
+}
+
+main .bw-gate-opening {
+  padding: 0.85rem 1rem;
+  border-inline-start: 3px solid var(--bw-open-rule);
+  background: var(--bw-open-bg);
+}
+
+main .bw-gate-opening > p:first-child {
+  margin: 0 0 0.7rem;
+}
+
+main .bw-proof-roadmap {
+  row-gap: 0.55rem;
+}
+
+main .bw-proof-roadmap .roadmap-node {
+  --node-bg: var(--bw-open-bg);
+  --node-ink: var(--bw-open-ink);
+  --node-border: var(--bw-open-rule);
+  position: relative;
+  display: block;
+  min-height: 2.75rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--node-border);
+  border-radius: 0.3rem;
+  background: var(--node-bg);
+  color: var(--node-ink);
+  font-weight: 400;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+main .bw-proof-roadmap .roadmap-proved {
+  --node-bg: var(--bw-proved-bg);
+  --node-ink: var(--bw-proved-ink);
+  --node-border: var(--bw-proved-rule);
+}
+
+main .bw-proof-roadmap .roadmap-current {
+  --node-bg: var(--bw-current-bg);
+  --node-ink: var(--bw-current-ink);
+  --node-border: var(--bw-current-rule);
+  border-width: 2px;
+}
+
+main .bw-proof-roadmap .roadmap-node:hover,
+main .bw-proof-roadmap .roadmap-node:focus-visible {
+  outline: 2px solid var(--node-ink);
+  outline-offset: 2px;
+}
+
+main .bw-proof-roadmap .myst-card-header,
+main .bw-proof-roadmap .myst-card-body,
+main .bw-proof-roadmap .myst-card-title {
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+
+main .bw-proof-roadmap .myst-card-header {
+  font-weight: 600;
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+main .bw-proof-roadmap .myst-card-title {
+  margin-block: 0.15rem;
+  text-decoration: underline;
+  text-underline-offset: 0.17em;
+}
+
+main .bw-proof-roadmap p {
+  margin: 0;
+}
+
+main .roadmap-chain {
+  margin-inline-start: 0.35rem;
+  padding-inline-start: 0.9rem;
+  border-inline-start: 1px solid var(--bw-rule);
+}
+
+main .roadmap-chain .roadmap-node::before {
+  position: absolute;
+  inset-block-start: 1rem;
+  inset-inline-end: calc(100% + 0.6rem);
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--node-border);
+  content: "";
+}
+
+main .roadmap-branches {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+}
+
+main .roadmap-lane {
+  display: grid;
+  align-content: start;
+  gap: 0.65rem;
+  padding: 0.85rem 0.75rem;
+  border-top: 2px solid var(--bw-rule);
+}
+
+main .roadmap-conclusion {
+  grid-column: 1 / -1;
+  padding: 0.75rem;
+  border-block: 1px solid var(--bw-rule);
+  text-align: center;
+}
+
+main .bw-milestones ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+main .bw-milestones li {
+  padding: 0.75rem 0;
+  border-block-end: 1px solid var(--bw-rule);
+}
+
+main .bw-milestones li strong:first-child {
+  color: var(--bw-accent);
+}
+
+/* KaTeX keeps an absolutely positioned MathML copy of each formula. Anchor
+   it to the scrolling table wrapper so a wide table cannot widen the page. */
+main .article div:has(> table) {
+  position: relative;
+}
+
+main .article table {
+  font-size: 0.9375em;
+  line-height: 1.45;
+}
+
+main .article table :is(th, td) {
+  padding: 0.55rem 0.7rem;
+  vertical-align: top;
+}
+
+main .article table th {
+  border-block-end: 1px solid var(--bw-rule);
+  color: var(--bw-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+main .article table :is(th, td).text-right {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+main .bw-colophon {
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--bw-rule);
+  color: var(--bw-muted);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+main .bw-colophon .bw-sources {
+  font-size: inherit;
+}
+
+main .bw-colophon p {
+  max-width: 72ch;
+  margin: 0;
+}
+
+main .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 0.25rem;
+}
+
+@media (max-width: 63.999rem) {
+  main article:has(> .bw-gate-opening) > div:has(.myst-outline-section) {
+    display: none;
+  }
+}
+
+@media (max-width: 47.999rem) {
+  main :is(h2, h3) {
+    padding-inline-end: 1.25rem;
+  }
+}
+
+@media (min-width: 48rem) {
+  main .article {
+    font-size: 1.0625rem;
+  }
+
+  main .roadmap-chain .roadmap-node {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 0.65rem;
+  }
+
+  main .roadmap-chain .myst-card-header {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+  }
+
+  main .roadmap-chain .myst-card-title {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  main .roadmap-chain .roadmap-node > p {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 64rem) {
+  main article:has(> .bw-home) > :is(.myst-fm-block, .bw-home, .bw-reading-links, .bw-colophon, h2) {
+    grid-column: body-start / page-inset-end;
+    width: 100%;
+    max-width: 66rem;
+  }
+
+  main article:has(> .bw-home) h1 {
+    font-size: clamp(2.75rem, 4.2vw, 3.4rem);
+  }
+
+  main .bw-home {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    column-gap: clamp(1.35rem, 3vw, 2.8rem);
+  }
+
+  /* The figure panel runs the full height of the text column beside it. */
+  main .bw-home figure {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: stretch;
+  }
+
+  main .bw-home figure img {
+    align-self: center;
+  }
+}
+
+
+/* ------------------------------------------------------------------
+   Classical edition. The rules below set the whole site as a book page:
+   serif type, centered small-caps section heads with section marks,
+   small-caps status words in place of chips, hairline rules in place of
+   tinted boxes, and booktabs tables. They come last so they override
+   the component styles above without changing any layout.
+   ------------------------------------------------------------------ */
+
+html {
+  --bw-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+}
+
+body,
+main .article,
+main .bw-status,
+main .article .bw-home-current h2 {
+  font-family: var(--bw-serif);
+  font-optical-sizing: auto;
+}
+
+main .article {
+  font-size: 1.04rem;
+  line-height: 1.7;
+}
+
+main .article :is(code, pre) {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+main .article p code {
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 0.9em;
+}
+
+/* Title: centered on reading pages; the home page keeps its opening. */
+main article:not(:has(.bw-home)) .myst-fm-block h1 {
+  text-align: center;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+/* Section heads. */
+main .article {
+  counter-reset: bw-section bw-result;
+}
+
+main .article > h2 {
+  counter-increment: bw-section;
+  margin-top: 3rem;
+  margin-bottom: 1.2rem;
+  border-top: 0;
+  padding-top: 0;
+  text-align: center;
+  font-size: 1.15rem;
+  font-weight: 500;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.12em;
+}
+
+main article:not(:has(.bw-home)) > h2::before {
+  content: "\00a7\2009" counter(bw-section) ".\2002";
+  letter-spacing: 0;
+}
+
+main .article > h2::after {
+  content: "";
+  display: block;
+  width: 2.5rem;
+  margin: 0.55rem auto 0;
+  border-top: 1px solid var(--bw-rule);
+}
+
+main .article h3 {
+  margin-top: 2em;
+  font-size: 1.12em;
+  font-style: italic;
+  font-weight: 500;
+}
+
+main .article h3 .bw-status {
+  font-style: normal;
+}
+
+/* Status words: small capitals in the status colour, no chip. */
+main .bw-status {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-size: 0.92em;
+  font-weight: 600;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.08em;
+  text-transform: none;
+  vertical-align: baseline;
+}
+
+main :is(h2, h3) .bw-status {
+  margin-inline-start: 0.5em;
+  font-size: 0.8em;
+  vertical-align: 0.05em;
+}
+
+main p > .bw-status:first-child {
+  margin-bottom: 0.15rem;
+}
+
+/* Source trails: a quiet line of small capitals. */
+main .bw-sources {
+  font-size: 0.84em;
+  font-variant-caps: small-caps;
+  letter-spacing: 0.03em;
+}
+
+/* Justified text where the measure is wide enough. */
+@media (min-width: 72rem) {
+  main .article > p,
+  main .article > ul > li,
+  main .classic-result > p:first-child,
+  main .article p:has(> .classic-runin) {
+    text-align: justify;
+    hyphens: auto;
+  }
+}
+
+/* Tinted panels become passages set off by hairlines. */
+main :is(.bw-home-current, .bw-gate-opening) {
+  border-inline-start: 0;
+  border-block: 1px solid var(--bw-rule);
+  background: transparent;
+  padding-inline: 0;
+}
+
+main .article .bw-home-current h2 {
+  color: var(--bw-ink);
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.12em;
+  text-transform: none;
+}
+
+main .article .bw-home-current h2::after {
+  content: none;
+}
+
+main .bw-home-current > p:last-child a {
+  color: var(--bw-accent);
+  font-weight: 600;
+}
+
+main .bw-home-lead > p:first-child {
+  font-size: 0.95rem;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.12em;
+  text-transform: none;
+}
+
+main .bw-home figure,
+main figure img {
+  border-radius: 0;
+}
+
+/* Buttons become small-capital links. */
+main .bw-actions p a,
+main .bw-actions p > :first-child a {
+  padding: 0.3rem 0;
+  margin-inline-end: 1.1rem;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  border-radius: 0;
+  background: transparent;
+  color: var(--bw-accent);
+  font-variant-caps: all-small-caps;
+  font-size: 1.05em;
+  letter-spacing: 0.08em;
+  min-height: 0;
+}
+
+main .bw-actions p a::after {
+  content: "\2002\2192";
+}
+
+/* Cards: a hairline above, a small-capital title. */
+main .bw-reading-links .myst-card {
+  border: 0;
+  border-block-start: 1px solid var(--bw-ink);
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+main .bw-reading-links .myst-card-title {
+  font-variant-caps: all-small-caps;
+  font-size: 1.1em;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+}
+
+/* Roadmap steps read as entries in a ruled list: no tinted boxes. The
+   status keeps its colour only in the small-capital word above the title. */
+main .bw-proof-roadmap .roadmap-node {
+  min-height: 0;
+  padding: 0.5rem 0 0.6rem;
+  border: 0;
+  border-bottom: 1px solid var(--bw-rule);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--bw-ink);
+}
+
+main .bw-proof-roadmap .roadmap-current {
+  border-width: 0 0 1px;
+}
+
+main .bw-proof-roadmap .roadmap-node:hover {
+  outline: 0;
+}
+
+main .bw-proof-roadmap .roadmap-node:focus-visible {
+  outline: 2px solid var(--bw-accent);
+}
+
+main .bw-proof-roadmap .myst-card-header {
+  color: var(--node-ink);
+  font-size: 0.92rem;
+  font-weight: 600;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.08em;
+  text-transform: none;
+}
+
+main .bw-proof-roadmap .myst-card-title {
+  color: var(--bw-accent);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+main .bw-proof-roadmap .roadmap-current .myst-card-title {
+  font-weight: 600;
+}
+
+main .bw-proof-roadmap .roadmap-node:hover .myst-card-title {
+  text-decoration: underline;
+}
+
+main .roadmap-chain .roadmap-node::before {
+  inset-block-start: 1.05rem;
+  width: 0.45rem;
+  height: 0.45rem;
+}
+
+main .roadmap-lane {
+  padding: 0;
+  border-top: 0;
+  gap: 0;
+}
+
+main .roadmap-lane > p:first-child {
+  margin: 0;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--bw-ink);
+}
+
+main .roadmap-lane > p:first-child strong {
+  font-weight: 600;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.1em;
+}
+
+main .roadmap-lane > p:not(:first-child),
+main .roadmap-conclusion p {
+  margin-top: 0.6rem;
+  font-style: italic;
+}
+
+main .roadmap-lane > p:not(:first-child) strong,
+main .roadmap-conclusion strong {
+  font-weight: 600;
+  font-style: italic;
+}
+
+main .roadmap-conclusion {
+  padding: 0.6rem 0;
+}
+
+main .bw-milestones li strong:first-child {
+  font-variant-caps: small-caps;
+  letter-spacing: 0.03em;
+}
+
+/* Admonitions read as a displayed statement between rules. */
+main .myst-admonition {
+  margin-block: 1.5rem;
+  border: 0;
+  border-block: 1px solid var(--bw-rule);
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+main .myst-admonition-header {
+  padding-inline: 0;
+  background: transparent;
+  color: var(--bw-ink);
+  font-size: 1rem;
+  font-weight: 600;
+  font-variant-caps: small-caps;
+  letter-spacing: 0.04em;
+}
+
+main .myst-admonition-header svg {
+  display: none;
+}
+
+main .myst-admonition > div:not(.myst-admonition-header) {
+  padding-inline: 0;
+  font-style: italic;
+}
+
+/* Booktabs tables. */
+main .article table {
+  border-collapse: collapse;
+  border-top: 1.5px solid var(--bw-ink);
+  border-bottom: 1.5px solid var(--bw-ink);
+}
+
+main .article table :is(tr, th, td) {
+  border: 0;
+  background: transparent;
+}
+
+main .article table td {
+  padding-top: 0.3rem;
+  padding-bottom: 0.3rem;
+}
+
+main .article table th {
+  border-bottom: 0.75px solid var(--bw-ink);
+  color: var(--bw-ink);
+  font-size: 1rem;
+  font-weight: 500;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.08em;
+  text-transform: none;
+}
+
+main .article table td a {
+  font-weight: 400;
+}
+
+/* Numbered results, as in a paper. */
+main .classic-result {
+  counter-increment: bw-result;
+  margin: 0 0 1.35rem;
+}
+
+main .classic-result > p {
+  margin: 0;
+  hyphens: auto;
+}
+
+main .classic-result > p:first-child {
+  font-style: italic;
+}
+
+main .classic-label {
+  font-style: normal;
+  font-weight: 600;
+  font-variant-caps: small-caps;
+  letter-spacing: 0.04em;
+}
+
+main .classic-label::after {
+  content: "\2002" counter(bw-result);
+}
+
+main .classic-title {
+  font-style: normal;
+}
+
+main .classic-meta {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--bw-muted);
+  font-size: 0.82em;
+  font-variant-caps: small-caps;
+  letter-spacing: 0.03em;
+}
+
+main .classic-runin {
+  font-variant-caps: small-caps;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+/* An abstract-style opening paragraph. */
+main .bw-classic-intro {
+  max-width: 36em;
+  margin: 1.2rem auto 0.5rem;
+  color: var(--bw-muted);
+}
+
+main .bw-classic-intro p {
+  font-style: italic;
+  text-align: center;
+}
+
+main .bw-classic-intro p em {
+  font-style: normal;
+}
+
+/* Home figure: an engraved diagram on the page, not a panel. */
+main .bw-home figure {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: center;
+}
+
+main .bw-home figure img {
+  width: min(100%, 26rem);
+  margin-inline: auto;
+}
+
+main .bw-home figure figcaption {
+  max-width: 24rem;
+  margin: 0.4rem auto 0;
+  color: var(--bw-muted);
+  font-size: 0.95rem;
+  font-style: italic;
+  line-height: 1.5;
+  text-align: center;
+}
+
+main .bw-home figure figcaption .classic-runin {
+  font-style: normal;
+  color: var(--bw-ink);
+}
+
+.dark main .bw-home figure img {
+  filter: invert(0.88) hue-rotate(180deg);
+}
+
+/* The second row of links matches the first. */
+main .bw-home-current > p:last-child a {
+  min-height: 0;
+  padding: 0.3rem 0;
+  margin-inline-end: 0.4rem;
+  border-bottom: 1px solid currentColor;
+  text-decoration: none;
+  font-weight: 600;
+  font-variant-caps: all-small-caps;
+  font-size: 1.05em;
+  letter-spacing: 0.08em;
+}
+
+main .bw-home-current > p:last-child a::after {
+  content: "\2002\2192";
+}
+
+main .bw-home-current {
+  padding-block: 1rem 1.1rem;
+}
+
+@media (min-width: 64rem) {
+  main .bw-home figure {
+    display: block;
+    align-self: center;
+  }
+}
+
+main .article .bw-home figure figcaption :is(p, p:has(> .classic-runin)) {
+  text-align: center;
+  hyphens: manual;
+}
+
+
+/* ------------------------------------------------------------------
+   Course additions: theorem statements, proofs, Lean trails, code and
+   folded answers, all in the same classical register as the pages above.
+   ------------------------------------------------------------------ */
+
+/* Numbered statements (definition, lemma, theorem) set between rules. */
+main aside.myst-proof {
+  margin-block: 1.6rem;
+  border: 0;
+  border-block: 1px solid var(--bw-rule);
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+main aside.myst-proof .myst-proof-header {
+  padding: 0.55rem 0 0;
+  border: 0;
+  background: transparent;
+}
+
+main aside.myst-proof .myst-proof-title {
+  margin: 0;
+  color: var(--bw-ink);
+  font-size: 1rem;
+  font-weight: 600;
+  font-variant-caps: small-caps;
+  letter-spacing: 0.04em;
+}
+
+main aside.myst-proof .myst-proof-title a {
+  font-weight: 600;
+}
+
+main aside.myst-proof .myst-proof-body {
+  padding: 0 0 0.25rem;
+  font-style: italic;
+}
+
+main aside.myst-proof .myst-proof-body :is(strong, code) {
+  font-style: normal;
+}
+
+/* Proofs: a run-in "Proof." and a closing square. */
+main .bw-proof {
+  margin-block: 0 1.4rem;
+}
+
+main .bw-proof > p {
+  margin-block: 0 0.7rem;
+}
+
+main .bw-proof > p:last-child::after {
+  content: "\2002\220E";
+  color: var(--bw-muted);
+}
+
+main .bw-proof .classic-runin {
+  font-style: italic;
+  font-variant-caps: normal;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+/* The Lean declarations that check a result: a quiet trailing line. */
+main .bw-lean-trail {
+  margin: -0.6rem 0 1.4rem;
+  color: var(--bw-muted);
+  font-size: 0.86em;
+  line-height: 1.55;
+}
+
+main .bw-lean-trail p {
+  margin: 0;
+}
+
+main .bw-lean-trail a {
+  color: var(--bw-accent);
+  text-decoration: none;
+}
+
+main .bw-lean-trail a:hover {
+  text-decoration: underline;
+}
+
+main .bw-lean-trail code {
+  font-size: 0.95em;
+}
+
+/* Lean source: a ruled block on paper, no card. */
+main .article pre {
+  border: 0;
+  border-inline-start: 2px solid var(--bw-rule);
+  border-radius: 0;
+  background: var(--bw-paper);
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+main .article div:has(> pre) {
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+/* Folded answers. */
+main details.myst-dropdown {
+  margin-block: 0.5rem 1.1rem;
+  border: 0;
+  border-inline-start: 1px solid var(--bw-rule);
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+main details.myst-dropdown > summary {
+  min-height: 0;
+  padding: 0.15rem 0 0.15rem 0.8rem;
+  background: transparent;
+  color: var(--bw-accent);
+  font-size: 1rem;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.08em;
+}
+
+main details.myst-dropdown > summary .myst-dropdown-header-title {
+  color: var(--bw-accent);
+}
+
+main details.myst-dropdown > summary svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+main details.myst-dropdown .myst-dropdown-body {
+  padding: 0.1rem 0 0.2rem 0.8rem;
+}
+
+/* Exercises read as a numbered list with room between items. */
+main .article > ol > li {
+  margin-bottom: 0.4rem;
+}
+
+/* Wide figures (several panels) may use the full text width. */
+main figure.bw-wide img {
+  width: 100%;
+}
+
+/* Inline code everywhere in the text, tables included, in the ink colour. */
+main .article :is(td, th, li, figcaption, .bw-lean-trail) code {
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 0.9em;
+}
