@@ -1,4 +1,6 @@
-@import url("https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..600&family=Source+Sans+3:wght@400;500;600;700&display=swap");
+/* Upright and italic: statements, captions and proofs are set in italic,
+   and without the italic face the browser slants the upright one. */
+@import url("https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400..600&display=swap");
 
 html {
   --bw-ink: #172b2a;
@@ -1017,7 +1019,11 @@ main .bw-home figure figcaption .classic-runin {
   color: var(--bw-ink);
 }
 
-.dark main .bw-home figure img {
+/* The figures are dark ink on a transparent ground, so every one is
+   inverted on the dark page. The border colour is the one the filter
+   turns back into the rule colour. */
+.dark main figure img {
+  border-color: #a4bfb7;
   filter: invert(0.88) hue-rotate(180deg);
 }
 
@@ -1420,7 +1426,10 @@ main .article .myst-tab-set {
   margin: 0 0 2rem;
 }
 
+/* The tabs wrap, so the row never scrolls. The theme's overflow-x: auto
+   also made it scroll vertically by the pixel the tabs hang over the rule. */
 main .article .myst-tab-set-row {
+  overflow: visible;
   gap: 1.4rem;
   border-bottom: 1px solid var(--bw-rule);
 }
@@ -1533,5 +1542,22 @@ main .article .myst-tab-item-text > div > aside.myst-proof {
 @media (max-width: 47.999rem) {
   main .article .myst-tab-item-text > div:has(.bw-lean-file) {
     padding-inline: 0.9rem;
+  }
+}
+
+
+/* ------------------------------------------------------------------
+   Tables on a narrow screen. A column of formulas cannot wrap, so the
+   table is wider than the page and scrolls sideways in its wrapper
+   whatever the other columns do. Squeezing those to a word per line
+   only made each row several lines tall: let the table take the width
+   its text asks for, up to a readable measure.
+   ------------------------------------------------------------------ */
+
+@media (max-width: 47.999rem) {
+  main .article table {
+    width: max-content;
+    min-width: 100%;
+    max-width: 40rem;
   }
 }
