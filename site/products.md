@@ -1,0 +1,175 @@
+---
+title: Products of simplices
+description: A continuous retraction from one large simplex onto a product of simplices, and the fixed-point theorem it carries.
+numbering:
+  enumerator: "4.%s"
+---
+
+:::{div}
+:class: bw-classic-intro
+
+A profile of mixed strategies is a point of a product of simplices, one for each player. Brouwer's theorem has to be moved from one simplex to such a product. The formalization does it with a retraction: a continuous map from one large simplex onto the product that is the identity on an embedded copy. Most of the work is to make the map well defined everywhere.
+:::
+
+## From a retraction to a fixed point
+
+Let $X$ be a space in which every continuous self-map has a fixed point. Let $e:Y\to X$ and $p:X\to Y$ be continuous with $p\circ e=\mathrm{id}_Y$. Then every continuous $f:Y\to Y$ has a fixed point.
+
+Indeed, $g=e\circ f\circ p$ is a continuous self-map of $X$. If $g(x)=x$, put $y=p(x)$. Then
+$$
+f(y)=p\bigl(e(f(p(x)))\bigr)=p(g(x))=p(x)=y.
+$$
+
+So it suffices to embed the product in a simplex and retract back.
+
+## Flat coordinates
+
+Fix finitely many blocks $i\in I$ with sizes $n_i\ge1$, and let $N=\sum_i n_i$. The product is
+$$
+P=\prod_{i\in I}\Delta_{n_i},
+$$
+and the large simplex is $\Delta_N$. List the coordinates of $\Delta_N$ block by block. A coordinate is then a pair $(i,j)$ with $1\le j\le n_i$. In Lean, `index_combine` and `index_split` are the two directions of the bijection between $\{0,\dots,N-1\}$ and such pairs, with block $i$ starting at the prefix sum of the earlier sizes. They need a linear order on $I$, which `Fin n` has.
+
+:::{div}
+:class: bw-lean-trail
+
+Lean · [`index_split`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer_product.lean#L107) · [`index_combine`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer_product.lean#L118) · [`index_split_combine_inverse`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer_product.lean#L141)
+:::
+
+## The embedding
+
+Give block $i$ the weight $w_i=n_i/N$ and set
+$$
+e(y)_{(i,j)}=w_i\,y_i(j).
+$$
+The coordinates are nonnegative and sum to $\sum_i w_i=1$, so $e(y)\in\Delta_N$. The block sums of $e(y)$ are exactly the weights $w_i$.
+
+:::{div}
+:class: bw-lean-trail
+
+Lean · [`embed_from_product`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer_product.lean#L382) · [`embed_continuous`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer_product.lean#L636)
+:::
+
+## The retraction
+
+The obvious way back is to normalize each block: divide the block by its sum $s_i(x)$. This fails when a block of $x$ is entirely zero. The formalization first pushes $x$ toward the uniform point $u=(1/N,\dots,1/N)$, just enough to make every block sum positive, and only as much as needed so that points with the right block sums are not moved.
+
+:::{prf:definition} Adaptive push
+:label: def-push
+
+For $x\in\Delta_N$ let
+$$
+d(x)=\sum_i\max\bigl(0,\ w_i-s_i(x)\bigr),\qquad
+t(x)=\frac{d(x)}{1+d(x)},\qquad
+x'=(1-t)\,x+t\,u.
+$$
+The retraction is $p(x)_i(j)=x'_{(i,j)}/s_i(x')$.
+:::
+
+The deficit $d$ measures how far the block sums fall short of the weights. The push size $t$ lies in $[0,1)$ and is zero exactly when $d$ is zero. The uniform point has block sums $w_i$, so
+$$
+s_i(x')=(1-t)\,s_i(x)+t\,w_i.
+$$
+
+:::{prf:lemma} The push makes every block positive
+:label: lem-push
+
+For every $x\in\Delta_N$ and every block $i$, $s_i(x')>0$.
+:::
+
+:::{div}
+:class: bw-proof
+
+{span .classic-runin}`Proof.` If $d(x)=0$ then $t=0$ and $s_i(x')=s_i(x)\ge w_i>0$. If $d(x)>0$ then $t>0$ and $s_i(x')\ge t\,w_i>0$.
+:::
+
+:::{prf:lemma} Retraction
+:label: lem-retract
+
+The map $p$ is continuous and $p(e(y))=y$ for every $y\in P$.
+:::
+
+:::{div}
+:class: bw-proof
+
+{span .classic-runin}`Proof.` Block sums, $\max$, sums and quotients by the positive number $1+d$ are continuous, and the final division is by $s_i(x')>0$. For $x=e(y)$ every block sum equals $w_i$, so $d=0$, $t=0$, $x'=x$, and dividing block $i$ by $w_i$ returns $y_i$.
+:::
+
+:::{div}
+:class: bw-lean-trail
+
+Lean · [`deficit`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer_product.lean#L247) · [`tPush`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer_product.lean#L251) · [`pushTowardsZ`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer_product.lean#L255) · [`blockSum_pushTowardsZ_pos`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer_product.lean#L540) · [`project_to_product`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer_product.lean#L302) · [`project_embed_id`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer_product.lean#L421) · [`project_continuous`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer_product.lean#L610)
+:::
+
+```lean
+noncomputable def deficit (x : BigSimplex card) : ℝ :=
+  ∑ i, max (0 : ℝ) ((blockWeight card i) - blockSum card i x)
+
+noncomputable def tPush (x : BigSimplex card) : ℝ :=
+  (deficit card x) / (1 + deficit card x)
+```
+
+In Lean, `card i` is $n_i$, `BigSimplex card` is $\Delta_N$, and `z_uniform` is $u$.
+
+{span .classic-runin}`A worked example.` Two blocks of sizes $2$ and $3$, so $N=5$ and $w=(2/5,3/5)$. Take $x=(0.7,\,0.3\mid0,\,0,\,0)$, whose second block is empty. Then $d=0.6$, $t=0.375$, and
+$$
+x'=0.625\,x+0.375\,u=(0.5125,\ 0.2625\mid0.075,\ 0.075,\ 0.075),
+$$
+with block sums $0.775$ and $0.225$. Normalizing gives
+$$
+p(x)=\bigl((0.661,\ 0.339),\ (1/3,\ 1/3,\ 1/3)\bigr).
+$$
+The empty block becomes uniform. The other block moves from $(0.7,0.3)$ to $(0.661,0.339)$: the push pulls it slightly toward uniform. On the embedded copy of $P$ there is no push and nothing moves.
+
+## The theorem
+
+:::{prf:theorem} Brouwer for products of simplices
+:label: thm-brouwer-product
+
+Every continuous self-map of a finite product of standard simplices has a fixed point.
+:::
+
+The proof is the first section of this chapter with $X=\Delta_N$, $Y=P$, and {prf:ref}`thm-brouwer` for $\Delta_N$.
+
+:::{div}
+:class: bw-lean-trail
+
+Lean · [`Brouwer_Product`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Brouwer_product.lean#L664) · [`Brouwer.mixedGame`](https://github.com/math-xmum/Brouwer/blob/7ad618b835be4eec62dd38b8bb11c8764ae2da1d/Gametheory/Nash.lean#L264)
+:::
+
+```lean
+theorem Brouwer_Product
+    (f : ProductSimplices card → ProductSimplices card)
+    (hf : Continuous f) :
+    ∃ x : ProductSimplices card, f x = x := by
+  let f_lifted : BigSimplex card → BigSimplex card :=
+    embed_from_product card ∘ f ∘ project_to_product card
+  ...
+  obtain ⟨x_big, hx_big⟩ := Brouwer f_lifted hf_lifted
+  use project_to_product card x_big
+```
+
+`Brouwer_Product` works with blocks indexed by a linearly ordered type and simplices on `Fin (card i)`. Games have arbitrary finite types of players and strategies. `Brouwer.mixedGame` closes the gap: it numbers the players by `Fin n` and the strategies of each player by `Fin`, transports the map along these bijections, and transports the fixed point back.
+
+## Exercises
+
+1. Why not take $t=\min(d,1)$ instead of $d/(1+d)$?
+
+   :::{dropdown} Answer
+   That also works: it is continuous, lies in $[0,1]$, and vanishes exactly when $d=0$. With $t=1$ the pushed point is $u$, whose block sums are positive. The choice $d/(1+d)$ is a single formula with no case split: a quotient by a positive number.
+   :::
+
+2. Show that $d(x)=0$ exactly when every block sum of $x$ equals its weight, that is, exactly when $x$ lies in the image of $e$.
+
+   :::{dropdown} Answer
+   If $d(x)=0$ then $s_i(x)\ge w_i$ for every $i$. Both families sum to $1$, so $s_i(x)=w_i$. Then $x=e(y)$ with $y_i(j)=x_{(i,j)}/w_i$. The converse was shown in the proof of {prf:ref}`lem-retract`.
+   :::
+
+3. Compute $p(x)$ for $x=(0,\,0\mid0.2,\,0.3,\,0.5)$ with the block sizes of the worked example.
+
+   :::{dropdown} Answer
+   The block sums are $0$ and $1$, so $d=0.4$ and $t=2/7$. Then $x'=\tfrac57x+\tfrac27u$. The first block is $(2/35,\,2/35)$. The second is $(14/70,\,19/70,\,29/70)$, with sum $31/35$. Normalizing,
+   $$
+   p(x)=\Bigl(\bigl(\tfrac12,\ \tfrac12\bigr),\ \bigl(\tfrac{14}{62},\ \tfrac{19}{62},\ \tfrac{29}{62}\bigr)\Bigr)\approx\bigl((0.5,\,0.5),\ (0.226,\,0.306,\,0.468)\bigr).
+   $$
+   :::

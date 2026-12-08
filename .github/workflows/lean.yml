@@ -3,8 +3,10 @@ name: Lean artifact
 on:
   push:
     branches: [main]
+    paths-ignore: ['site/**', '.github/workflows/pages.yml']
   pull_request:
     branches: [main]
+    paths-ignore: ['site/**', '.github/workflows/pages.yml']
   workflow_dispatch:
 
 jobs:

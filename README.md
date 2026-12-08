@@ -8,6 +8,10 @@ then to the product of simplices that represents mixed strategy profiles.
 Yuwei Lyu and Kai Li describe the formalization in the accompanying paper,
 [*Formalizing Scarf, Brouwer, and Nash in Lean*](https://arxiv.org/abs/2607.05987).
 
+**[Read the course site](https://math-xmum.github.io/Brouwer/)** for a guided
+reading of the proof, with worked examples, exercises and links from each
+result to the Lean declaration that checks it.
+
 ## Build
 
 Install Lean through `elan` and run these commands from the repository root.
@@ -60,6 +64,13 @@ and `Quot.sound`. GitHub Actions also replays these declarations and their
 dependencies with the Nanoda checker bundled with Lean. The
 [build and theorem guide](ARTIFACT.md) lists the audited declarations and
 their source locations.
+
+## Course site
+
+The [`site`](site) folder holds the MyST source of the course site. Each push
+to `main` that changes it rebuilds the site and publishes it to the `gh-pages`
+branch, which GitHub Pages serves. The [site guide](site/README.md) explains
+how to preview it locally and regenerate its figures.
 
 ## References
 

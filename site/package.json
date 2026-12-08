@@ -1,0 +1,11 @@
+{
+  "name": "brouwer-site",
+  "private": true,
+  "scripts": {
+    "build": "myst build --html --strict",
+    "start": "myst start"
+  },
+  "devDependencies": {
+    "mystmd": "1.15.0"
+  }
+}

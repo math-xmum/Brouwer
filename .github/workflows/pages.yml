@@ -1,0 +1,70 @@
+name: Course site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - name: Build the MyST site
+        working-directory: site
+        env:
+          BASE_URL: /${{ github.event.repository.name }}
+        run: |
+          npm ci
+          npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-html
+          path: site/_build/html
+          if-no-files-found: error
+
+  # GitHub Pages serves the gh-pages branch. Replace the site there and keep
+  # files that are not part of it, such as poster.pdf.
+  publish:
+    if: github.ref_name == github.event.repository.default_branch
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+      - name: Remove the previous site
+        run: find . -mindepth 1 -maxdepth 1 ! -name .git ! -name poster.pdf -exec rm -rf {} +
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-html
+          path: .
+      - name: Commit and push
+        run: |
+          touch .nojekyll
+          git add -A
+          if git diff --cached --quiet; then
+            echo "The site is unchanged."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Publish course site from ${GITHUB_SHA::7}"
+          git push origin HEAD:gh-pages

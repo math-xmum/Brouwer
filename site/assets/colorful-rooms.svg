@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 470" role="img" font-family="'Source Serif 4', Georgia, 'Times New Roman', serif">
+  <title>The grid of spacing 1/8 on a triangle, colored by the rule of the Brouwer proof. Three colorful rooms are outlined; a cross marks the fixed point.</title>
+  <polygon points="40.0,421.1 480.0,421.1 260.0,40.0" fill="none" stroke="#8e928c" stroke-width="1.4" stroke-linejoin="round"/>
+  <polygon points="260.0,325.8 232.5,373.4 177.5,373.4" fill="#8a3324" fill-opacity="0.13" stroke="#1f2826" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="287.5,373.4 232.5,373.4 205.0,421.1" fill="#8a3324" fill-opacity="0.13" stroke="#1f2826" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="287.5,373.4 260.0,421.1 205.0,421.1" fill="#8a3324" fill-opacity="0.13" stroke="#1f2826" stroke-width="1.5" stroke-linejoin="round"/>
+  <circle cx="260.0" cy="40.0" r="6.2" fill="#8a3324"/>
+  <circle cx="287.5" cy="87.6" r="6.2" fill="#8a3324"/>
+  <circle cx="315.0" cy="135.3" r="6.2" fill="#8a3324"/>
+  <circle cx="342.5" cy="182.9" r="6.2" fill="#8a3324"/>
+  <circle cx="370.0" cy="230.5" r="6.2" fill="#8a3324"/>
+  <circle cx="397.5" cy="278.2" r="6.2" fill="#8a3324"/>
+  <circle cx="425.0" cy="325.8" r="6.2" fill="#8a3324"/>
+  <circle cx="452.5" cy="373.4" r="6.2" fill="#8a3324"/>
+  <circle cx="480.0" cy="421.1" r="6.2" fill="#8a3324"/>
+  <circle cx="232.5" cy="87.6" r="6.2" fill="#8a3324"/>
+  <circle cx="260.0" cy="135.3" r="6.2" fill="#8a3324"/>
+  <circle cx="287.5" cy="182.9" r="6.2" fill="#8a3324"/>
+  <circle cx="315.0" cy="230.5" r="6.2" fill="#8a3324"/>
+  <circle cx="342.5" cy="278.2" r="6.2" fill="#8a3324"/>
+  <circle cx="370.0" cy="325.8" r="6.2" fill="#8a3324"/>
+  <circle cx="397.5" cy="373.4" r="6.2" fill="#8a3324"/>
+  <circle cx="425.0" cy="421.1" r="6.2" fill="#8a3324"/>
+  <circle cx="205.0" cy="135.3" r="6.2" fill="#8a3324"/>
+  <circle cx="232.5" cy="182.9" r="6.2" fill="#8a3324"/>
+  <circle cx="260.0" cy="230.5" r="6.2" fill="#8a3324"/>
+  <circle cx="287.5" cy="278.2" r="6.2" fill="#8a3324"/>
+  <circle cx="315.0" cy="325.8" r="6.2" fill="#8a3324"/>
+  <circle cx="342.5" cy="373.4" r="6.2" fill="#8a3324"/>
+  <circle cx="370.0" cy="421.1" r="6.2" fill="#8a3324"/>
+  <circle cx="177.5" cy="182.9" r="5.3" fill="#fff" stroke="#1c6156" stroke-width="3.1"/>
+  <circle cx="205.0" cy="230.5" r="5.3" fill="#fff" stroke="#1c6156" stroke-width="3.1"/>
+  <circle cx="232.5" cy="278.2" r="6.2" fill="#8a3324"/>
+  <circle cx="260.0" cy="325.8" r="6.2" fill="#8a3324"/>
+  <circle cx="287.5" cy="373.4" r="6.2" fill="#8a3324"/>
+  <circle cx="315.0" cy="421.1" r="6.2" fill="#8a3324"/>
+  <circle cx="150.0" cy="230.5" r="5.3" fill="#fff" stroke="#1c6156" stroke-width="3.1"/>
+  <circle cx="177.5" cy="278.2" r="5.3" fill="#fff" stroke="#1c6156" stroke-width="3.1"/>
+  <circle cx="205.0" cy="325.8" r="5.3" fill="#fff" stroke="#1c6156" stroke-width="3.1"/>
+  <polygon points="232.5,365.7 239.9,378.5 225.1,378.5" fill="#b0782f"/>
+  <polygon points="260.0,413.3 267.4,426.1 252.6,426.1" fill="#b0782f"/>
+  <circle cx="122.5" cy="278.2" r="5.3" fill="#fff" stroke="#1c6156" stroke-width="3.1"/>
+  <circle cx="150.0" cy="325.8" r="5.3" fill="#fff" stroke="#1c6156" stroke-width="3.1"/>
+  <circle cx="177.5" cy="373.4" r="5.3" fill="#fff" stroke="#1c6156" stroke-width="3.1"/>
+  <circle cx="205.0" cy="421.1" r="5.3" fill="#fff" stroke="#1c6156" stroke-width="3.1"/>
+  <circle cx="95.0" cy="325.8" r="5.3" fill="#fff" stroke="#1c6156" stroke-width="3.1"/>
+  <circle cx="122.5" cy="373.4" r="5.3" fill="#fff" stroke="#1c6156" stroke-width="3.1"/>
+  <circle cx="150.0" cy="421.1" r="5.3" fill="#fff" stroke="#1c6156" stroke-width="3.1"/>
+  <circle cx="67.5" cy="373.4" r="5.3" fill="#fff" stroke="#1c6156" stroke-width="3.1"/>
+  <circle cx="95.0" cy="421.1" r="5.3" fill="#fff" stroke="#1c6156" stroke-width="3.1"/>
+  <circle cx="40.0" cy="421.1" r="5.3" fill="#fff" stroke="#1c6156" stroke-width="3.1"/>
+  <g stroke="#1f2826" stroke-width="1.6" stroke-linecap="round"><line x1="236.9" y1="296.8" x2="256.7" y2="316.7"/><line x1="236.9" y1="316.7" x2="256.7" y2="296.8"/></g>
+  <g fill="#1f2826" font-size="24.2" font-style="italic"><text x="18.2" y="447.7">e<tspan font-size="16.9" dy="6.0">1</tspan></text><text x="484.8" y="447.7">e<tspan font-size="16.9" dy="6.0">2</tspan></text><text x="252.7" y="25.5">e<tspan font-size="16.9" dy="6.0">3</tspan></text></g>
+  <text x="183.3" y="347.5" text-anchor="middle" dominant-baseline="central" font-size="21" font-style="italic" fill="#1f2826" paint-order="stroke" stroke="#fff" stroke-width="5">C</text>
+  <text x="285.7" y="393.3" text-anchor="middle" dominant-baseline="central" font-size="21" font-style="italic" fill="#1f2826" paint-order="stroke" stroke="#fff" stroke-width="5">B</text>
+  <text x="250.8" y="435.2" text-anchor="middle" dominant-baseline="central" font-size="21" font-style="italic" fill="#1f2826" paint-order="stroke" stroke="#fff" stroke-width="5">A</text>
+</svg>

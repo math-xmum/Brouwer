@@ -1,0 +1,26 @@
+version: 1
+project:
+  title: Scarf, Brouwer and Nash in Lean
+  description: A guided reading of a Lean formalization that proves Brouwer's fixed-point theorem and the existence of Nash equilibria from Scarf's combinatorial theorem.
+  github: https://github.com/math-xmum/Brouwer
+  keywords: [Scarf's lemma, Brouwer fixed-point theorem, Nash equilibrium, Lean, Mathlib, formalization]
+  numbering:
+    equation: false
+  toc:
+    - file: index.md
+    - file: rooms-and-doors.md
+    - file: scarf.md
+    - file: brouwer.md
+    - file: products.md
+    - file: nash.md
+    - file: paths.md
+    - file: lean-guide.md
+site:
+  title: Scarf · Brouwer · Nash
+  template: book-theme
+  options:
+    logo_text: Scarf · Brouwer · Nash
+    style: assets/site.css
+  actions:
+    - title: GitHub
+      url: https://github.com/math-xmum/Brouwer
