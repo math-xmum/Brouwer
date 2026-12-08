@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 266" role="img" font-family="'Source Serif 4', Georgia, 'Times New Roman', serif">
   <title>The room ({110, 200}, {1, 2}) with its three doors and the room on the far side of each.</title>
-  <line x1="325.0" y1="96.0" x2="62.0" y2="96.0" stroke="#8e928c" stroke-width="1.4"/>
-  <line x1="325.0" y1="96.0" x2="588.0" y2="96.0" stroke="#8e928c" stroke-width="1.4"/>
-  <line x1="325.0" y1="96.0" x2="325.0" y2="232.0" stroke="#8e928c" stroke-width="1.4"/>
+  <line x1="325.0" y1="96.0" x2="62.0" y2="96.0" stroke="#8e928c" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="325.0" y1="96.0" x2="588.0" y2="96.0" stroke="#8e928c" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="325.0" y1="96.0" x2="325.0" y2="232.0" stroke="#8e928c" stroke-width="1.4" stroke-linecap="round"/>
   <rect x="-3" y="-7" width="6" height="14" fill="#fff" stroke="#1f2826" stroke-width="1.2" transform="translate(193.5,96.0) rotate(180.0)"/>
   <rect x="-3" y="-7" width="6" height="14" fill="#fff" stroke="#1f2826" stroke-width="1.2" transform="translate(465.5,96.0) rotate(0.0)"/>
   <rect x="-3" y="-7" width="6" height="14" fill="#fff" stroke="#1f2826" stroke-width="1.2" transform="translate(325.0,164.0) rotate(90.0)"/>
-  <rect x="275.0" y="74.0" width="100" height="44" rx="4" fill="#fff" stroke="#1f2826" stroke-width="2.2"/><text x="325.0" y="93.0" text-anchor="middle" font-size="15" fill="#1f2826">{110, 200}</text><text x="325.0" y="110.0" text-anchor="middle" font-size="13" fill="#1c6156">{1, 2}</text>
+  <rect x="275.0" y="74.0" width="100" height="44" rx="4" fill="#fff" stroke="#1f2826" stroke-width="2.4"/><text x="325.0" y="93.0" text-anchor="middle" font-size="15" fill="#1f2826">{110, 200}</text><text x="325.0" y="110.0" text-anchor="middle" font-size="13" fill="#1c6156">{1, 2}</text>
   <rect x="12.0" y="74.0" width="100" height="44" rx="4" fill="#fff" stroke="#1f2826" stroke-width="1.2"/><text x="62.0" y="93.0" text-anchor="middle" font-size="15" fill="#1f2826">{020, 110}</text><text x="62.0" y="110.0" text-anchor="middle" font-size="13" fill="#1c6156">{1, 2}</text>
   <rect x="556.0" y="74.0" width="64" height="44" rx="4" fill="#fff" stroke="#1f2826" stroke-width="1.2"/><text x="588.0" y="93.0" text-anchor="middle" font-size="15" fill="#1f2826">{200}</text><text x="588.0" y="110.0" text-anchor="middle" font-size="13" fill="#1c6156">{1}</text>
   <rect x="256.0" y="210.0" width="138" height="44" rx="4" fill="#fff" stroke="#1f2826" stroke-width="1.2"/><text x="325.0" y="229.0" text-anchor="middle" font-size="15" fill="#1f2826">{011, 110, 200}</text><text x="325.0" y="246.0" text-anchor="middle" font-size="13" fill="#1c6156">{1, 2, 3}</text>

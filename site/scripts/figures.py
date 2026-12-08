@@ -4,7 +4,7 @@ Run from the site folder:  python3 scripts/figures.py
 """
 import math, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
-from scarf_example import grid, rooms_and_doors, doors_of, key, color, colorful, walk, fast_walk, A, F
+from scarf_example import grid, rooms_and_doors, doors_of, key, color, colorful, typed_nc, walk, fast_walk, A, F
 
 INK, GREY, RULE = "#1f2826", "#8e928c", "#cbd6ce"
 COL = ["#8a3324", "#1c6156", "#b0782f"]          # colors 1, 2, 3
@@ -166,24 +166,36 @@ def cell_key(cell):
     s, C = cell
     return " ".join(sorted(nm(x) for x in s)) + "|" + "".join(str(i + 1) for i in sorted(C))
 
-def room_box(x, y, cell, emph=False):
-    st, ct = cell_text(cell)
-    w = {1: 64, 2: 100, 3: 138}[len(cell[0])]
-    return (f'<rect x="{x-w/2:.1f}" y="{y-22:.1f}" width="{w}" height="44" rx="4" fill="#fff" '
-            f'stroke="{INK}" stroke-width="{2.2 if emph else 1.2}"/>'
-            f'<text x="{x:.1f}" y="{y-3:.1f}" text-anchor="middle" font-size="15" fill="{INK}">{st}</text>'
-            f'<text x="{x:.1f}" y="{y+14:.1f}" text-anchor="middle" font-size="13" fill="{COL[1]}">{ct}</text>')
+MUTED = "#b4b9b3"
+MARK = ["\u25cf", "\u25cb", "\u25b2"]              # the marks of colors 1, 2, 3 in the grid figures
 
-def door_mark(x1, y1, x2, y2, at=0.5):
+def room_box(x, y, cell, emph=False, c=None, muted=False):
+    s, C = cell
+    ink = MUTED if muted else INK
+    if c is None:
+        w = {1: 64, 2: 100, 3: 138}[len(s)]
+        st = cell_text(cell)[0]
+    else:                                             # each good carries the mark of its color
+        w = {1: 78, 2: 126, 3: 174}[len(s)]
+        st = "{" + ", ".join(f'<tspan font-size="12" fill="{COL[c[g]]}"{" fill-opacity=\"0.45\"" if muted else ""}>'
+                             f'{MARK[c[g]]}</tspan>\u2009{nm(g)}' for g in sorted(s)) + "}"
+    ct = cell_text(cell)[1]
+    return (f'<rect x="{x-w/2:.1f}" y="{y-22:.1f}" width="{w}" height="44" rx="4" fill="#fff" '
+            f'stroke="{ink}" stroke-width="{2.4 if emph else 1.2}"/>'
+            f'<text x="{x:.1f}" y="{y-3:.1f}" text-anchor="middle" font-size="15" fill="{ink}">{st}</text>'
+            f'<text x="{x:.1f}" y="{y+14:.1f}" text-anchor="middle" font-size="13" '
+            f'fill="{ink if c is not None else COL[1]}">{ct}</text>')
+
+def door_mark(x1, y1, x2, y2, at=0.5, ink=INK):
     # a small leaf across the passage, where the door stands
     mx, my = x1 + (x2 - x1) * at, y1 + (y2 - y1) * at
     ang = math.degrees(math.atan2(y2 - y1, x2 - x1))
-    return (f'<rect x="-3" y="-7" width="6" height="14" fill="#fff" stroke="{INK}" stroke-width="1.2" '
+    return (f'<rect x="-3" y="-7" width="6" height="14" fill="#fff" stroke="{ink}" stroke-width="1.2" '
             f'transform="translate({mx:.1f},{my:.1f}) rotate({ang:.1f})"/>')
 
-def passage(x1, y1, x2, y2):
+def passage(x1, y1, x2, y2, ink=GREY, width=1.4):
     return (f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" '
-            f'stroke="{GREY}" stroke-width="1.4"/>')
+            f'stroke="{ink}" stroke-width="{width}" stroke-linecap="round"/>')
 
 def incidence(rooms, doors):
     inc = {d: [] for d in doors}
@@ -195,8 +207,8 @@ def incidence(rooms, doors):
 BUILDING_AT = {
     "002|3": (325, 84),
     "002 101|13": (205, 176), "002 101|23": (445, 176),
-    "101 200|13": (96, 326), "011 101|23": (445, 266),
-    "011 101 200|123": (272, 312), "011 110 200|123": (312, 412),
+    "101 200|13": (88, 326), "011 101|23": (452, 262),
+    "011 101 200|123": (278, 312), "011 110 200|123": (312, 412),
     "011 110|23": (436, 346), "020 110|23": (584, 398),
     "110 200|12": (200, 492), "020 110|12": (430, 492),
     "200|1": (56, 492), "020|2": (598, 496),
@@ -418,6 +430,134 @@ def square_in_tetrahedron():
     a = q[3]; body.append(t(a[0] + 16, a[1] + 26, "e(P)", COL[1], "start"))
     return svg("0 0 620 490", "The product of two segments, a square, embedded as the middle section of a tetrahedron.", body)
 
+
+def orders():
+    # the three orders of the six-point example, as ranks 1 to 6
+    T = grid(3, 2)
+    body = []
+    for i in range(3):
+        V, pos = placer(50 + i * 290, 34, 220)
+        ranked = sorted(T, key=key(i))
+        body.append(f'<polygon points="{" ".join(f"{a:.1f},{b:.1f}" for a, b in V)}" fill="none" stroke="{GREY}" stroke-width="1.2"/>')
+        for v in range(3):                            # one band for each value of x_i
+            row = [pos(x) for x in ranked if x[i] == v]
+            body.append(f'<polyline points="{" ".join("%.1f,%.1f" % q for q in row + row[-1:])}" fill="none" stroke="{COL[i]}" '
+                        f'stroke-opacity="0.2" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>')
+        for r, x in enumerate(ranked, 1):
+            a, b = pos(x); top = r == len(ranked)
+            body.append(f'<circle cx="{a:.1f}" cy="{b:.1f}" r="13" fill="{INK if top else "#fff"}" stroke="{INK}" stroke-width="1.3"/>')
+            body.append(f'<text x="{a:.1f}" y="{b+5.5:.1f}" text-anchor="middle" font-size="16" fill="{"#fff" if top else INK}">{r}</text>')
+        cx = (V[0][0] + V[1][0]) / 2
+        body.append(f'<text x="{cx:.1f}" y="{V[0][1]+52:.1f}" text-anchor="middle" font-size="21" fill="{INK}">{sub("&lt;", i + 1, 21)}</text>')
+    return svg("0 0 900 300", "The three orders of the six-point example. Each panel numbers the six points from least to greatest.", body)
+
+def building_walk():
+    # the building with the coloring of Chapter 2 and the walk of type 1
+    i = 0
+    T = grid(3, 2); rooms, doors = rooms_and_doors(T, 3)
+    c = {x: color(x, 2) for x in T}
+    inc = incidence(rooms, doors)
+    path = walk(T, 3, c, i, rooms)
+    step = {cell: k for k, cell in enumerate(path, 1)}
+    open_cell = lambda cell: colorful(cell, c) or typed_nc(cell, c, i)
+    under, lines, marks, labels, badges = [], [], [], [], []
+    def badge(x, y, k):
+        badges.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="9.5" fill="{COL[0]}"/>'
+                      f'<text x="{x:.1f}" y="{y+4.3:.1f}" text-anchor="middle" font-size="12.5" font-weight="600" fill="#fff">{k}</text>')
+    for d, rs in inc.items():
+        x1, y1 = BUILDING_AT[cell_key(rs[0])]
+        if d[0]:
+            x2, y2 = BUILDING_AT[cell_key(rs[1])]; at = 0.5
+        else:
+            x2, y2, dx, dy, anchor = OUTSIDE_TO[cell_key(d).split("|")[1]]; at = 0.7
+            st, ct = cell_text(d)
+            labels.append(f'<text x="{x2+dx:.1f}" y="{y2+dy:.1f}" text-anchor="{anchor}" font-size="14" font-style="italic" '
+                          f'fill="{INK if d in step else MUTED}">outside door ({st}, {ct})</text>')
+        unlocked = open_cell(d)
+        if d in step:
+            under.append(passage(x1, y1, x2, y2, COL[0], 7).replace("/>", ' stroke-opacity="0.35"/>'))
+        lines.append(passage(x1, y1, x2, y2, GREY if unlocked else MUTED, 1.4 if unlocked else 1))
+        marks.append(door_mark(x1, y1, x2, y2, at, INK if unlocked else MUTED))
+        if d in step:
+            mx, my = x1 + (x2 - x1) * at, y1 + (y2 - y1) * at
+            nx, ny = -(y2 - y1), (x2 - x1); nn = math.hypot(nx, ny); nx, ny = nx / nn, ny / nn
+            if ny > 0 or (ny == 0 and nx > 0): nx, ny = -nx, -ny
+            badge(mx + 19 * nx, my + 19 * ny, step[d])
+    boxes = []
+    for r in rooms:
+        x, y = BUILDING_AT[cell_key(r)]
+        boxes.append(room_box(x, y, r, emph=colorful(r, c), c=c, muted=not open_cell(r)))
+        if r in step:
+            w = {1: 78, 2: 126, 3: 174}[len(r[0])]
+            badge(x + w / 2, y - 22, step[r])
+    return svg("0 0 656 574", "The building of the six-point example with its goods colored. The walk of type 1 runs "
+               "from the outside door through two rooms to the colorful room.", under + lines + marks + boxes + labels + badges)
+
+def push_bars():
+    # the worked example of Chapter 4: x, the pushed point, and the result
+    sizes = (2, 3); N = sum(sizes); w = [n / N for n in sizes]; u = 1 / N
+    x = [0.7, 0.3, 0.0, 0.0, 0.0]
+    blocks = [range(0, 2), range(2, 5)]
+    s = lambda v: [sum(v[k] for k in b) for b in blocks]
+    d = sum(max(0.0, w[i] - s(x)[i]) for i in range(2)); t = d / (1 + d)
+    y = [(1 - t) * v + t * u for v in x]
+    sy = s(y)
+    p = [[y[k] / sy[i] for k in b] for i, b in enumerate(blocks)]
+    X0, W, H = 96, 520, 36
+    tint = (COL[1], COL[2])
+    def num(v):
+        if abs(v - 1 / 3) < 1e-9: return "1/3"
+        return ("%.4f" % v).rstrip("0").rstrip(".") if abs(v * 1e4 - round(v * 1e4)) < 1e-6 else "%.3f" % v
+    body = []
+    def bar(top, widths, values, gap=0.0):
+        a = X0
+        for i, b in enumerate(blocks):
+            for j, k in enumerate(b):
+                wd = widths[k] * W
+                if wd > 0:
+                    body.append(f'<rect x="{a:.1f}" y="{top}" width="{wd:.1f}" height="{H}" fill="{tint[i]}" '
+                                f'fill-opacity="{0.42 if j % 2 == 0 else 0.24}" stroke="{INK}" stroke-width="1"/>')
+                    if wd > 34:
+                        body.append(f'<text x="{a+wd/2:.1f}" y="{top+H/2+4.5:.1f}" text-anchor="middle" font-size="13" fill="{INK}">{num(values[k])}</text>')
+                a += wd
+            a += gap
+    label = lambda top, t_: body.append(f'<text x="{X0-16}" y="{top+H/2+6:.1f}" text-anchor="end" font-size="20" font-style="italic" fill="{INK}">{t_}</text>')
+    rows = (46, 116, 186)
+    label(rows[0], "x"); bar(rows[0], x, x)
+    label(rows[1], "x′"); bar(rows[1], y, y)
+    flat = [w[i] * p[i][j] for i in range(2) for j in range(sizes[i])]
+    label(rows[2], "p(x)"); bar(rows[2], flat, [v for q in p for v in q])
+    gx = X0 + w[0] * W
+    body.append(f'<line x1="{gx:.1f}" y1="{rows[0]-14}" x2="{gx:.1f}" y2="{rows[2]+H+12}" stroke="{INK}" stroke-width="1.2" stroke-dasharray="4 4"/>')
+    body.append(f'<text x="{gx:.1f}" y="{rows[0]-22}" text-anchor="middle" font-size="15" font-style="italic" fill="{INK}">'
+                f'{sub("w", 1, 15)}<tspan dy="-3.75"> = 2/5</tspan></text>')
+    for i, name in enumerate(("block 1", "block 2")):
+        a = X0 + (w[0] / 2 if i == 0 else w[0] + w[1] / 2) * W
+        body.append(f'<text x="{a:.1f}" y="{rows[2]+H+30}" text-anchor="middle" font-size="15" font-style="italic" fill="{tint[i]}">{name}</text>')
+    return svg("0 0 650 270", "The worked example as three bars: the point x with an empty second block, "
+               "the pushed point, and the result with each block rescaled.", body)
+
+def retraction_diagram():
+    # g = e o f o p on X, built from f on Y
+    L, R, T_, B = 150, 400, 60, 190
+    node = lambda x, y, t_: (f'<text x="{x}" y="{y+8}" text-anchor="middle" font-size="26" font-style="italic" fill="{INK}">{t_}</text>')
+    arrow = lambda x1, y1, x2, y2: (f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{INK}" stroke-width="1.5" marker-end="url(#ah)"/>')
+    lab = lambda x, y, t_, anchor="middle", c=INK: (f'<text x="{x}" y="{y}" text-anchor="{anchor}" font-size="19" font-style="italic" fill="{c}">{t_}</text>')
+    # the composite is set letter by letter, with the rings drawn, so that
+    # it does not depend on the composition glyph of the fallback font
+    cx, cy = (L + R) / 2, T_ - 14
+    comp = "".join(lab(cx + dx, cy, t_) for dx, t_ in ((-50, "g"), (-30, "="), (-10, "e"), (20, "f"), (50, "p")))
+    comp += "".join(f'<circle cx="{cx + dx}" cy="{cy - 5}" r="2.8" fill="none" stroke="{INK}" stroke-width="1.2"/>' for dx in (5, 35))
+    body = [f'<defs>{arrowhead("ah", INK)}</defs>',
+            node(L, T_, "X"), node(R, T_, "X"), node(L, B, "Y"), node(R, B, "Y"),
+            arrow(L + 26, T_, R - 26, T_), arrow(L + 26, B, R - 26, B),
+            arrow(L, T_ + 24, L, B - 22), arrow(R, B - 22, R, T_ + 24),
+            comp, lab((L + R) / 2, B + 28, "f"),
+            lab(L - 16, (T_ + B) / 2 + 6, "p", "end"), lab(R + 16, (T_ + B) / 2 + 6, "e", "start"),
+            lab(L - 30, T_ + 7, sub("Δ", "N", 19) + '<tspan dy="-4.75"> =</tspan>', "end", GREY), lab(L - 30, B + 7, "P =", "end", GREY)]
+    return svg("30 14 440 216", "A square of maps: p from X down to Y, f from Y to Y, e from Y up to X, "
+               "and the composite g from X to X.", body)
+
 if __name__ == "__main__":
     os.makedirs("assets", exist_ok=True)
     open("assets/colorful-rooms.svg", "w").write(home())
@@ -429,6 +569,10 @@ if __name__ == "__main__":
     open("assets/internal-door.svg", "w").write(internal_door())
     open("assets/retraction-triangle.svg", "w").write(retraction_triangle())
     open("assets/square-in-tetrahedron.svg", "w").write(square_in_tetrahedron())
+    open("assets/orders.svg", "w").write(orders())
+    open("assets/building-walk.svg", "w").write(building_walk())
+    open("assets/push-bars.svg", "w").write(push_bars())
+    open("assets/retraction-diagram.svg", "w").write(retraction_diagram())
     print("fixed point", fixed_point())
     for p in path:
         s_, C = p

@@ -134,6 +134,13 @@ Take $n=3$ indices and the six points of the plane $x_1+x_2+x_3=2$ with nonnegat
 | $<_2$ | $002 < 101 < 200 < 011 < 110 < 020$ |
 | $<_3$ | $020 < 110 < 200 < 011 < 101 < 002$ |
 
+:::{figure} assets/orders.svg
+:alt: Three copies of the triangle of six points, one for each order. In each, the points are numbered 1 to 6 from least to greatest, and shaded bands join the points that share the coordinate the order compares. For the first order the numbers run 1, 2, 3 down the right side, then 4 and 5, and 6 at the bottom-left corner. For the second they run 1, 2, 3 down the left side, then 4 and 5, and 6 at the bottom-right corner. For the third they run 1, 2, 3 along the bottom from right to left, then 4 and 5, and 6 at the top.
+:class: bw-wide
+
+{span .classic-runin}`Figure 3.` The three orders. The number at a point is its rank, from $1$ for the least to $6$ for the greatest. A band joins the points with the same $i$-th coordinate. The order $<_i$ runs through the bands toward the corner with $x_i=2$, which is its greatest element.
+:::
+
 There are 13 rooms. A computer search over all pairs $(\sigma,C)$ finds them, and you can confirm each one by hand.
 
 | Size | Rooms $(\sigma,C)$ |
@@ -153,7 +160,7 @@ There are 13 rooms. A computer search over all pairs $(\sigma,C)$ finds them, an
 :alt: The room with goods 110 and 200 and indices 1 and 2 in the middle, with three lines leaving it. Removing 200 leads through the door ({110}, {1, 2}) to the room ({020, 110}, {1, 2}). Removing 110 leads through the door ({200}, {1, 2}) to the room ({200}, {1}). Adding the index 3 leads through the door ({110, 200}, {1, 2, 3}) to the room ({011, 110, 200}, {1, 2, 3}).
 :class: bw-wide
 
-{span .classic-runin}`Figure 3.` The room $(\{110,200\},\{1,2\})$, its three doors, and the room on the far side of each. A box shows a room $(\sigma,C)$ with $\sigma$ above $C$.
+{span .classic-runin}`Figure 4.` The room $(\{110,200\},\{1,2\})$, its three doors, and the room on the far side of each. A box shows a room $(\sigma,C)$ with $\sigma$ above $C$.
 :::
 
 Doing the same for all 13 rooms gives 21 doors: the three outside doors $(\varnothing,\{i\})$ and 18 internal ones.
@@ -162,7 +169,7 @@ Doing the same for all 13 rooms gives 21 doors: the three outside doors $(\varno
 :alt: A diagram of 13 boxes, one for each room of the table, joined by 18 lines, one for each internal door. Every box has exactly three lines. The three rooms of size one sit at the corners, and from each of them one line leads out of the diagram to an outside door.
 :class: bw-wide
 
-{span .classic-runin}`Figure 4.` The building of the six-point example. Each line is a door, drawn between the rooms it belongs to. Every room has three doors, every internal door joins two rooms, and each outside door opens into one room. The next two sections prove that every building has this shape.
+{span .classic-runin}`Figure 5.` The building of the six-point example. Each line is a door, drawn between the rooms it belongs to. Every room has three doors, every internal door joins two rooms, and each outside door opens into one room. The next two sections prove that every building has this shape.
 :::
 
 ## Outside doors
@@ -241,7 +248,7 @@ $$
 :alt: The six points of the triangle. The point 110 at the middle of the bottom edge is marked tau. A shaded region covers the four points 200, 101, 002 and 011 and is labeled M2, with 011 ringed as m2. A second shaded disc covers the corner 020 alone and is labeled M3, with 020 ringed as m3. Heavy segments join 110 to 011 and 110 to 020.
 :width: 460px
 
-{span .classic-runin}`Figure 5.` The door $(\{110\},\{2,3\})$, with $\tau=\{110\}$. The shaded sets are $M_2$ and $M_3$. The ringed points are $m_2=011$, the greatest element of $M_2$ for $<_2$, and $m_3=020$. The heavy segments are the two rooms $(\tau+m_2,D)$ and $(\tau+m_3,D)$.
+{span .classic-runin}`Figure 6.` The door $(\{110\},\{2,3\})$, with $\tau=\{110\}$. The shaded sets are $M_2$ and $M_3$. The ringed points are $m_2=011$, the greatest element of $M_2$ for $<_2$, and $m_3=020$. The heavy segments are the two rooms $(\tau+m_2,D)$ and $(\tau+m_3,D)$.
 :::
 
 ## Exercises

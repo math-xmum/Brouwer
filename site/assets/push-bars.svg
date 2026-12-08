@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 270" role="img" font-family="'Source Serif 4', Georgia, 'Times New Roman', serif">
+  <title>The worked example as three bars: the point x with an empty second block, the pushed point, and the result with each block rescaled.</title>
+  <text x="80" y="70.0" text-anchor="end" font-size="20" font-style="italic" fill="#1f2826">x</text>
+  <rect x="96.0" y="46" width="364.0" height="36" fill="#1c6156" fill-opacity="0.42" stroke="#1f2826" stroke-width="1"/>
+  <text x="278.0" y="68.5" text-anchor="middle" font-size="13" fill="#1f2826">0.7</text>
+  <rect x="460.0" y="46" width="156.0" height="36" fill="#1c6156" fill-opacity="0.24" stroke="#1f2826" stroke-width="1"/>
+  <text x="538.0" y="68.5" text-anchor="middle" font-size="13" fill="#1f2826">0.3</text>
+  <text x="80" y="140.0" text-anchor="end" font-size="20" font-style="italic" fill="#1f2826">x′</text>
+  <rect x="96.0" y="116" width="266.5" height="36" fill="#1c6156" fill-opacity="0.42" stroke="#1f2826" stroke-width="1"/>
+  <text x="229.2" y="138.5" text-anchor="middle" font-size="13" fill="#1f2826">0.5125</text>
+  <rect x="362.5" y="116" width="136.5" height="36" fill="#1c6156" fill-opacity="0.24" stroke="#1f2826" stroke-width="1"/>
+  <text x="430.8" y="138.5" text-anchor="middle" font-size="13" fill="#1f2826">0.2625</text>
+  <rect x="499.0" y="116" width="39.0" height="36" fill="#b0782f" fill-opacity="0.42" stroke="#1f2826" stroke-width="1"/>
+  <text x="518.5" y="138.5" text-anchor="middle" font-size="13" fill="#1f2826">0.075</text>
+  <rect x="538.0" y="116" width="39.0" height="36" fill="#b0782f" fill-opacity="0.24" stroke="#1f2826" stroke-width="1"/>
+  <text x="557.5" y="138.5" text-anchor="middle" font-size="13" fill="#1f2826">0.075</text>
+  <rect x="577.0" y="116" width="39.0" height="36" fill="#b0782f" fill-opacity="0.42" stroke="#1f2826" stroke-width="1"/>
+  <text x="596.5" y="138.5" text-anchor="middle" font-size="13" fill="#1f2826">0.075</text>
+  <text x="80" y="210.0" text-anchor="end" font-size="20" font-style="italic" fill="#1f2826">p(x)</text>
+  <rect x="96.0" y="186" width="137.5" height="36" fill="#1c6156" fill-opacity="0.42" stroke="#1f2826" stroke-width="1"/>
+  <text x="164.8" y="208.5" text-anchor="middle" font-size="13" fill="#1f2826">0.661</text>
+  <rect x="233.5" y="186" width="70.5" height="36" fill="#1c6156" fill-opacity="0.24" stroke="#1f2826" stroke-width="1"/>
+  <text x="268.8" y="208.5" text-anchor="middle" font-size="13" fill="#1f2826">0.339</text>
+  <rect x="304.0" y="186" width="104.0" height="36" fill="#b0782f" fill-opacity="0.42" stroke="#1f2826" stroke-width="1"/>
+  <text x="356.0" y="208.5" text-anchor="middle" font-size="13" fill="#1f2826">1/3</text>
+  <rect x="408.0" y="186" width="104.0" height="36" fill="#b0782f" fill-opacity="0.24" stroke="#1f2826" stroke-width="1"/>
+  <text x="460.0" y="208.5" text-anchor="middle" font-size="13" fill="#1f2826">1/3</text>
+  <rect x="512.0" y="186" width="104.0" height="36" fill="#b0782f" fill-opacity="0.42" stroke="#1f2826" stroke-width="1"/>
+  <text x="564.0" y="208.5" text-anchor="middle" font-size="13" fill="#1f2826">1/3</text>
+  <line x1="304.0" y1="32" x2="304.0" y2="234" stroke="#1f2826" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <text x="304.0" y="24" text-anchor="middle" font-size="15" font-style="italic" fill="#1f2826">w<tspan font-size="10.5" dy="3.8">1</tspan><tspan dy="-3.75"> = 2/5</tspan></text>
+  <text x="200.0" y="252" text-anchor="middle" font-size="15" font-style="italic" fill="#1c6156">block 1</text>
+  <text x="460.0" y="252" text-anchor="middle" font-size="15" font-style="italic" fill="#b0782f">block 2</text>
+</svg>
