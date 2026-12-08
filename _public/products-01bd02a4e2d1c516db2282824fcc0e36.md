@@ -20,6 +20,13 @@ $$
 f(y)=p\bigl(e(f(p(x)))\bigr)=p(g(x))=p(x)=y.
 $$
 
+:::{figure} assets/retraction-diagram.svg
+:alt: A square of four arrows. Across the top, g, which is e after f after p, goes from X to X. On the left, p goes down from X to Y. Across the bottom, f goes from Y to Y. On the right, e goes up from Y to X. Notes at the left read X equals the simplex Delta N and Y equals P.
+:width: 380px
+
+{span .classic-runin}`Figure 10.` The map $g$ goes down by $p$, across by $f$, and back up by $e$. In this chapter $X=\Delta_N$ and $Y=P$.
+:::
+
 So it suffices to embed the product in a simplex and retract back.
 
 ## Flat coordinates
@@ -71,7 +78,7 @@ The coordinates are nonnegative and sum to $\sum_i w_i=1$, so $e(y)\in\Delta_N$.
 :alt: A tetrahedron with vertices labeled (1,1), (1,2), (2,1) and (2,2). The edge from (1,1) to (1,2) is drawn heavy and labeled block 1, and the opposite edge from (2,1) to (2,2) is heavy and labeled block 2. A shaded square, labeled e(P), has its corners at the midpoints of the four remaining edges. Its sides are labeled y1 and y2, and its center is labeled u.
 :width: 480px
 
-{span .classic-runin}`Figure 8.` Blocks of sizes $2$ and $2$. The square $e(P)$ has its corners at the midpoints of the four edges that join the two blocks. Moving along one side changes $y_1$, and along the other $y_2$. The uniform point $u$ is its center.
+{span .classic-runin}`Figure 11.` Blocks of sizes $2$ and $2$. The square $e(P)$ has its corners at the midpoints of the four edges that join the two blocks. Moving along one side changes $y_1$, and along the other $y_2$. The uniform point $u$ is its center.
 :::
 
 ## The retraction
@@ -179,13 +186,20 @@ p(x)=\bigl((0.661,\ 0.339),\ (1/3,\ 1/3,\ 1/3)\bigr).
 $$
 The empty block becomes uniform. The other block moves from $(0.7,0.3)$ to $(0.661,0.339)$: the push pulls it slightly toward uniform. On the embedded copy of $P$ there is no push and nothing moves.
 
+:::{figure} assets/push-bars.svg
+:alt: Three bars of equal length, each divided into the five coordinates, with a dashed line at two fifths of the length. The first bar, x, has two cells, 0.7 and 0.3, and nothing in the second block. The second bar, x prime, has cells 0.5125 and 0.2625 followed by three cells of 0.075. In the third bar, p of x, the first block ends at the dashed line with cells 0.661 and 0.339, and the second block has three equal cells of one third.
+:class: bw-wide
+
+{span .classic-runin}`Figure 12.` The worked example. Each bar has length $1$ and is cut into the five coordinates. The dashed line marks the weight $w_1=2/5$. In $x$ the second block is empty, and the push gives it the sum $0.225$. The last bar shows $p(x)$ with block $i$ drawn at width $w_i$, which is the point $e(p(x))$.
+:::
+
 {span .classic-runin}`A picture.` With blocks of sizes $2$ and $1$ the large simplex is a triangle and $e(P)$ is a segment across it, at one third of the height. The push moves $x$ along the line toward $u$. The second block has a single coordinate, so dividing by the block sums projects $x'$ from the vertex of that block onto the segment.
 
 :::{figure} assets/retraction-triangle.svg
 :alt: A triangle with bottom vertices (1,1) and (1,2), labeled block 1, and top vertex (2,1), labeled block 2. A heavy horizontal segment labeled e(P) crosses it at one third of the height, with the point u at its middle. Eleven thin lines run from the bottom edge up through the segment to the two slanted sides, bending where they cross the segment. A point x on the left side near the top is joined by an arrow to a point x prime, a short way toward u, and a second arrow runs from x prime down to the segment.
 :width: 480px
 
-{span .classic-runin}`Figure 9.` Blocks of sizes $2$ and $1$. The heavy segment is $e(P)$. Each thin line is the set of points that $e\circ p$ sends to one point of the segment, and it bends where it crosses the segment. The point $x=(0.15,\,0\mid0.85)$ is pushed toward $u$ to $x'$, and $x'$ is then projected from the top vertex.
+{span .classic-runin}`Figure 13.` Blocks of sizes $2$ and $1$. The heavy segment is $e(P)$. Each thin line is the set of points that $e\circ p$ sends to one point of the segment, and it bends where it crosses the segment. The point $x=(0.15,\,0\mid0.85)$ is pushed toward $u$ to $x'$, and $x'$ is then projected from the top vertex.
 :::
 
 ## The theorem
